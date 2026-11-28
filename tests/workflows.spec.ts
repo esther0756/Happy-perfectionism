@@ -39,7 +39,10 @@ test("섞인 문항의 정확한 결과, 2점 이내 둘째 유형, 응답 수�
       .getByRole("radio", {
         name: new RegExp(`^${responses[question.id - 1]}점`),
       })
-      .check();
+      .click();
+    if (await page.getByRole("button", { name: "응답 마치고 확인하기" }).count() === 0) {
+      await expect(page.locator("#question-text")).not.toHaveText(text);
+    }
     return text;
   };
   const errors: string[] = [];
@@ -70,17 +73,15 @@ test("섞인 문항의 정확한 결과, 2점 이내 둘째 유형, 응답 수�
   await page
     .getByRole("radio", { name: "1점, 매우 그렇지 않다", exact: true })
     .check();
-  await page.getByRole("button", { name: "다음 질문" }).click();
+  await expect(page.locator("#question-text")).not.toHaveText(shown[0]);
   await page.getByRole("button", { name: "이전 질문" }).click();
   await expect(
     page.getByRole("radio", { name: "1점, 매우 그렇지 않다", exact: true }),
   ).toBeChecked();
   await answerCurrent();
-  await page.getByRole("button", { name: "다음 질문" }).click();
   for (let index = 1; index < 20; index++) {
     shown.push(await answerCurrent());
-    if (index < 19)
-      await page.getByRole("button", { name: "다음 질문" }).click();
+
   }
   expect(new Set(shown).size).toBe(20);
   expect(shown).not.toEqual(questions.map((q) => q.text));
@@ -145,8 +146,7 @@ test("섞인 문항의 정확한 결과, 2점 이내 둘째 유형, 응답 수�
   await page.getByRole("button", { name: "응답 수정하기" }).click();
   for (let index = 0; index < 20; index++) {
     expect(await answerCurrent()).toBe(shown[index]);
-    if (index < 19)
-      await page.getByRole("button", { name: "다음 질문" }).click();
+
   }
   await page.getByRole("button", { name: "응답 마치고 확인하기" }).click();
   await expect(page.locator(".result-primary h3")).toHaveText([
@@ -438,3 +438,27 @@ for (const viewport of [
     expect(errors).toEqual([]);
   });
 }
+
+test("자동 이동은 한 문항씩 진행하고 이전 이동·다시 시작 시 예약을 취소한다", async ({ page }) => {
+  await page.goto("/test/");
+  await page.getByRole("button", { name: "질문 시작하기" }).click();
+  await page.clock.install();
+  const first = await page.locator("#question-text").innerText();
+  await page.getByRole("radio", { name: "2점", exact: true }).click();
+  await page.clock.runFor(350);
+  await expect(page.locator(".question-number")).toContainText("질문 02");
+  await page.getByRole("radio", { name: "3점", exact: true }).click();
+  await page.getByRole("button", { name: "이전 질문" }).click();
+  await page.clock.runFor(500);
+  await expect(page.locator("#question-text")).toHaveText(first);
+  await expect(page.getByRole("radio", { name: "2점", exact: true })).toBeChecked();
+  await page.getByRole("radio", { name: "2점", exact: true }).click();
+  await page.clock.runFor(350);
+  await expect(page.locator(".question-number")).toContainText("질문 02");
+  await page.getByRole("radio", { name: "3점", exact: true }).click();
+  await page.getByRole("button", { name: "처음부터 다시", exact: true }).click();
+  await page.getByRole("button", { name: "새로 시작하기", exact: true }).click();
+  await page.clock.runFor(500);
+  await expect(page.locator(".question-number")).toContainText("질문 01");
+  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -26,11 +26,20 @@ export default function TestPage() {
   const { quiz, setQuiz } = useApp();
   const [confirmRestart, setConfirmRestart] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelAdvance = () => {
+    if (advanceTimer.current !== null) clearTimeout(advanceTimer.current);
+    advanceTimer.current = null;
+  };
+  useEffect(() => () => {
+    if (advanceTimer.current !== null) clearTimeout(advanceTimer.current);
+  }, []);
   const answered = Object.keys(quiz.answers).length;
   const question = questions.find((q) => q.id === quiz.order[quiz.index]);
   const outcome = getAssessmentOutcome(quiz.answers);
   const showResult = quiz.completed && outcome.status === "complete";
   const start = () => {
+    cancelAdvance();
     setQuiz({
       order: shuffledQuestionIds(),
       answers: {},
@@ -40,10 +49,25 @@ export default function TestPage() {
     setConfirmRestart(false);
   };
   const move = (direction: number) => {
-    setQuiz((q) => ({ ...q, index: q.index + direction }));
+    cancelAdvance();
+    setQuiz((q) => ({ ...q, index: Math.max(0, Math.min(q.order.length - 1, q.index + direction)) }));
     requestAnimationFrame(() => heading.current?.focus());
   };
+  const chooseAnswer = (questionId: number, value: Answer) => {
+    cancelAdvance();
+    setQuiz((q) => ({ ...q, answers: { ...q.answers, [questionId]: value } }));
+    if (quiz.index === quiz.order.length - 1) return;
+    // Briefly show the selected answer, then advance only the question answered.
+    advanceTimer.current = setTimeout(() => {
+      advanceTimer.current = null;
+      setQuiz((q) => q.order[q.index] === questionId && !q.completed
+        ? { ...q, index: Math.min(q.index + 1, q.order.length - 1) }
+        : q);
+      requestAnimationFrame(() => heading.current?.focus());
+    }, 300);
+  };
   const finish = () => {
+    cancelAdvance();
     if (outcome.status === "complete") {
       setQuiz((q) => ({ ...q, completed: true }));
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -197,12 +221,10 @@ export default function TestPage() {
                       name={`question-${question.id}`}
                       value={value}
                       checked={quiz.answers[question.id] === value}
-                      onChange={() =>
-                        setQuiz((q) => ({
-                          ...q,
-                          answers: { ...q.answers, [question.id]: value },
-                        }))
-                      }
+                      onChange={() => chooseAnswer(question.id, value)}
+                      onClick={() => {
+                        if (quiz.answers[question.id] === value) chooseAnswer(question.id, value);
+                      }}
                       aria-label={`${value}점${value === 1 ? ", 매우 그렇지 않다" : value === 4 ? ", 매우 그렇다" : ""}`}
                     />
                     <span className="answer-number">{value}</span>
@@ -217,6 +239,8 @@ export default function TestPage() {
                 ))}
               </fieldset>
               <p className="fine-print">
+                답을 선택하면 다음 질문으로 자동 이동해요. 마지막 질문에서는 결과 확인 버튼을 눌러주세요.
+                <br />
                 1점에 가까울수록 ‘매우 그렇지 않다’, 4점에 가까울수록 ‘매우
                 그렇다’예요.
               </p>
@@ -255,7 +279,7 @@ export default function TestPage() {
             </p>
             <button
               className="button ghost small"
-              onClick={() => setConfirmRestart(true)}
+              onClick={() => { cancelAdvance(); setConfirmRestart(true); }}
             >
               <RotateCcw size={14} />
               처음부터 다시

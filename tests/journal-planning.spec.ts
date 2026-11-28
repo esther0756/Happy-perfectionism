@@ -38,6 +38,10 @@ test("우선순위 안에서 시각 정렬, 1분 입력, 에너지 편집과 자
   await expect(page.locator(".task-title")).toHaveText(["오후 먼저", "오전 먼저", "시각 미정", "아침 그다음"]);
   await expect(page.locator(".task-row").first()).toContainText("에너지 많이");
   await page.getByLabel("오후 먼저 완료", { exact: true }).check();
+  await expect(page.locator(".task-title")).toHaveText(["오전 먼저", "시각 미정", "아침 그다음", "오후 먼저"]);
+  await page.reload();
+  await expect(page.locator(".task-title").last()).toHaveText("오후 먼저");
+  await page.getByLabel("오후 먼저 완료", { exact: true }).uncheck();
   await expect(page.locator(".task-title").first()).toHaveText("오후 먼저");
   await page.setViewportSize({ width: 390, height: 844 });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

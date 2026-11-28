@@ -86,6 +86,7 @@ function JournalContent() {
     }));
   const tasks = [...day.tasks].sort(
     (a, b) =>
+      Number(a.done) - Number(b.done) ||
       priorityOrder[a.priority] - priorityOrder[b.priority] ||
       (a.time || "24:00").localeCompare(b.time || "24:00"),
   );
@@ -270,7 +271,7 @@ function JournalContent() {
             </div>
             <p className="panel-description">
               내 가치, 오늘의 에너지와 현실을 생각하며 순서를 정해보세요.
-              같은 우선순위에서는 시작 시각 순으로, 시각이 없는 일은 뒤에 보여요.
+              완료한 일은 아래에 모여요. 각 묶음에서는 우선순위와 시작 시각 순으로, 시각이 없는 일은 같은 우선순위의 뒤에 보여요.
             </p>
             {data.values.length > 0 && (
               <div className="gentle-note mb-5">
