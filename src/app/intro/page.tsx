@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, ClipboardList, Sprout } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, ClipboardList, Sprout } from "lucide-react";
 import { ScrollToTopLink } from "@/components/scroll-to-top-link";
 import styles from "./intro.module.css";
 
@@ -107,6 +107,9 @@ export default function IntroPage() {
           href="/test"
         >
           시작하기 <ArrowRight size={18} aria-hidden="true" />
+        </ScrollToTopLink>
+        <ScrollToTopLink className={`text-link ${styles.homeLink}`} href="/">
+          <ArrowLeft size={16} aria-hidden="true" /> 첫 화면으로 돌아가기
         </ScrollToTopLink>
       </section>
     </div>
