@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -98,6 +99,14 @@ export default function TestPage() {
       {!quiz.order.length ? (
         <>
           <section className="panel test-intro-card">
+            <Image
+              className="test-leaves"
+              src="/assessment-leaves.webp"
+              alt=""
+              width={640}
+              height={353}
+              unoptimized
+            />
             <h2>
               잘하고 싶은 마음에도
               <br />

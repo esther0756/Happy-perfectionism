@@ -1011,6 +1011,18 @@ textarea.input {
   max-width: 820px;
   margin: 0 auto;
 }
+.test-leaves {
+  float: right;
+  width: 27%;
+  height: auto;
+  margin: 0 4% 8px 12px;
+}
+@media (max-width: 600px) {
+  .test-leaves {
+    width: 26%;
+    margin-right: 0;
+  }
+}
 .test-intro-card h2 {
   margin-bottom: 18px;
   line-height: 1.6;
