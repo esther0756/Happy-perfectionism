@@ -10,6 +10,7 @@ import {
   NotebookPen,
 } from "lucide-react";
 import { GrowingIllustration, TypeSymbol } from "@/components/illustrations";
+import { ScrollToTopLink } from "@/components/scroll-to-top-link";
 import { profiles } from "@/lib/content";
 
 export default function HomePage() {
@@ -31,9 +32,9 @@ export default function HomePage() {
             <br />
             오늘의 에너지와 우선순위에 맞춰 하루를 계획해보세요.
           </p>
-          <Link className="button primary hero-cta" href="/test">
+          <ScrollToTopLink className="button primary hero-cta" href="/intro">
             나의 완벽주의 유형 알아보기 <ArrowRight size={18} />
-          </Link>
+          </ScrollToTopLink>
           <div className="hero-details">
             <span>
               <Clock3 size={14} />약 5분

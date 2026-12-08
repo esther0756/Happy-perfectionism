@@ -364,6 +364,7 @@ test("기본 화면의 색상 대비·폼 이름·키보드 접근성 자동 검
   test.setTimeout(60000);
   for (const route of [
     "/",
+    "/intro/",
     "/test/",
     "/types/",
     "/types/balanced/",
@@ -400,6 +401,7 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     for (const route of [
       "/",
+      "/intro/",
       "/test/",
       "/types/",
       "/types/balanced/",
@@ -425,6 +427,33 @@ for (const viewport of [
           fullPage: true,
         });
     }
+    await page.goto("/");
+    await page.evaluate(() => window.scrollTo({ top: 50, behavior: "instant" }));
+    const entry = page.getByRole("link", { name: "나의 완벽주의 유형 알아보기" });
+    await expect(entry).toBeInViewport();
+    expect(await page.evaluate(() => window.scrollY)).toBe(50);
+    await entry.click();
+    await expect(page).toHaveURL(/\/intro\/$/);
+    await expect(page.getByText("프로젝트 소개 및 이용 안내", { exact: true }))
+      .toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "“잘하고 싶은 마음은 누구에게나 있다”" }),
+    ).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    const guide = page.getByRole("region", { name: "이렇게 시작해 보세요" });
+    await expect(guide.getByRole("heading", { level: 3 })).toHaveText([
+      "STEP 01. 나의 유형 알아보기",
+      "STEP 02. 나를 이해하기",
+      "STEP 03. 일상 속 작은 실천",
+    ]);
+    const start = guide.getByRole("link", { name: "시작하기", exact: true });
+    await start.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await start.click();
+    await expect(page).toHaveURL(/\/test\/$/);
+    await expect(page.getByRole("button", { name: "질문 시작하기" })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
     if (viewport.width < 720) {
       await page.getByRole("button", { name: "메뉴 열기" }).click();
       await page

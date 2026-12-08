@@ -86,6 +86,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const active = navigation.find((item) =>
     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href),
   );
+  const breadcrumb =
+    pathname === "/intro" || pathname === "/intro/"
+      ? "프로젝트 소개 및 이용 안내"
+      : (active?.label ?? "기록과 개인정보");
   return (
     <div className="app-shell">
       <a href="#main" className="skip-link">
@@ -171,7 +175,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </button>
             <span className="breadcrumb-home">나를 위한 공간</span>
             <ChevronRight size={13} />
-            <span>{active?.label ?? "기록과 개인정보"}</span>
+            <span>{breadcrumb}</span>
           </div>
           <div className="topbar-message">
             {recordPage ? (
