@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, BookOpen, ClipboardList, Sprout } from "lucide-react";
+import { WalkingTrail } from "@/components/illustrations";
 import { ScrollToTopLink } from "@/components/scroll-to-top-link";
 import styles from "./intro.module.css";
 
@@ -64,14 +65,7 @@ export default function IntroPage() {
           행복한 완벽주의로 나아가는 여정에 함께하고 싶습니다.
         </p>
         <div className={styles.storyClosing}>
-          <div className={styles.trail} aria-hidden="true">
-            <span className={styles.trailBend} />
-            <Sprout strokeWidth={1.6} />
-            <Sprout strokeWidth={1.6} />
-            <Sprout strokeWidth={1.6} />
-            <Sprout strokeWidth={1.6} />
-            <Sprout strokeWidth={1.6} />
-          </div>
+          <WalkingTrail className={styles.trail} />
           <p className={styles.slogan}>
             <strong className={styles.marker}>{"'행복한 완벽주의를 향하여, 함께 걸어요'"}</strong>
           </p>

@@ -111,6 +111,47 @@ export function GrowingIllustration() {
   );
 }
 
+export function WalkingTrail({ className }: { className: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 328 82"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <path
+          id="intro-footprint"
+          d="M-2.2 0C-3.8-1.9-3.6-6.5-1.2-8.2 1.2-10 3.5-7.6 3.4-4.8 3.3-2.5 2 .4-.1.6-.9.7-1.7.5-2.2 0ZM-1.9 3.1C-1.3 2.1.7 1.9 1.6 2.8 2.4 3.7 2.1 6.5.7 7.1-.9 7.8-2.9 5.1-1.9 3.1Z"
+        />
+      </defs>
+      <path
+        d="M9 76C42 39 78 34 113 44S177 74 216 62 271 35 295 27"
+        stroke="#b9ac95"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeDasharray="3.5 4.8"
+      />
+      <g fill="currentColor">
+        <use href="#intro-footprint" transform="translate(34 48) rotate(49)" />
+        <use href="#intro-footprint" transform="translate(63 50) rotate(75) scale(-1 1)" />
+        <use href="#intro-footprint" transform="translate(91 34) rotate(92)" />
+        <use href="#intro-footprint" transform="translate(127 57) rotate(111) scale(-1 1)" />
+        <use href="#intro-footprint" transform="translate(160 53) rotate(104)" />
+        <use href="#intro-footprint" transform="translate(194 73) rotate(88) scale(-1 1)" />
+        <use href="#intro-footprint" transform="translate(226 52) rotate(70)" />
+        <use href="#intro-footprint" transform="translate(263 51) rotate(62) scale(-1 1)" />
+      </g>
+      <g stroke="#657d5c" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M303 34c1.5-5.7 2.2-11.5 2-16" />
+        <path d="M305 21c-9.5-1.1-15-6.1-16-13 8.2.3 14.9 5.5 16 13Z" fill="#a7b69a" />
+        <path d="M305 21c-2.2-8.2 1.6-14.2 9.3-17.9 1.3 8.3-2.3 14.8-9.3 17.9Z" fill="#95a788" />
+      </g>
+    </svg>
+  );
+}
+
 export function TypeSymbol({
   symbol,
   className = "",

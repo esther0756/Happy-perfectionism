@@ -2,7 +2,6 @@
   --marker: #e9edd8;
   --card: #f0f1e7;
   --icon-background: #e5ead7;
-  --trail-color: #869968;
   max-width: 820px;
   margin-inline: auto;
   padding-block: 10px 20px;
@@ -98,55 +97,12 @@
 }
 
 .trail {
-  position: relative;
-  width: min(76%, 400px);
-  height: clamp(55px, 8vw, 78px);
-  margin: 0 auto 9px;
-  color: var(--green);
-}
-
-.trail::before,
-.trail::after,
-.trailBend {
-  position: absolute;
-  content: "";
-  border-color: var(--trail-color);
-  border-style: dashed;
-}
-
-.trail::before {
-  inset: 60% 59% 1% 0;
-  border-width: 1.5px 0 0;
-  border-radius: 57% 54% 0 0;
-  transform: rotate(-10deg);
-}
-
-.trailBend {
-  inset: 52% 30% 20% 39%;
-  border-width: 0 0 1.5px;
-  border-radius: 0 0 60% 57%;
-  transform: rotate(-6deg);
-}
-
-.trail::after {
-  inset: 33% 0 42% 67%;
-  border-width: 1.5px 0 0;
-  border-radius: 58% 55% 0 0;
-  transform: rotate(-10deg);
-}
-
-.trail svg {
-  position: absolute;
-  width: clamp(16px, 2.5vw, 25px);
+  display: block;
+  width: min(76%, 328px);
   height: auto;
-  transform: translate(-50%, -92%);
+  margin: 0 auto 9px;
+  color: #906747;
 }
-
-.trail svg:nth-of-type(1) { left: 12%; top: 72%; }
-.trail svg:nth-of-type(2) { left: 29%; top: 59%; }
-.trail svg:nth-of-type(3) { left: 52%; top: 80%; }
-.trail svg:nth-of-type(4) { left: 69%; top: 65%; }
-.trail svg:nth-of-type(5) { left: 89%; top: 32%; }
 
 .slogan {
   color: var(--green);
