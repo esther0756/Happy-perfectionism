@@ -450,12 +450,15 @@ for (const viewport of [
       page.getByRole("heading", { name: "“잘하고 싶은 마음은 누구에게나 있다”" }),
     ).toBeVisible();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    const guide = page.getByRole("region", { name: "이렇게 시작해 보세요" });
+    const guide = page.getByRole("region", { name: "나를 돌보는 세 가지 시간" });
     await expect(guide.getByRole("heading", { level: 3 })).toHaveText([
-      "STEP 01. 나의 유형 알아보기",
-      "STEP 02. 나를 이해하기",
-      "STEP 03. 일상 속 작은 실천",
+      "나의 유형 알아보기",
+      "안정형으로 한 걸음",
+      "일상 속 작은 실천.",
     ]);
+    await expect(guide.getByRole("link", { name: /나의 유형 알아보기/ })).toHaveAttribute("href", "/test/");
+    await expect(guide.getByRole("link", { name: /안정형으로 한 걸음/ })).toHaveAttribute("href", "/practice/");
+    await expect(guide.getByRole("link", { name: /일상 속 작은 실천/ })).toHaveAttribute("href", "/journal/");
     const start = guide.getByRole("link", { name: "시작하기", exact: true });
     await start.scrollIntoViewIfNeeded();
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);

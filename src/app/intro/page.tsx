@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, ClipboardList, Sprout } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Heart, Leaf, NotebookPen } from "lucide-react";
 import { WalkingTrail } from "@/components/illustrations";
 import { ScrollToTopLink } from "@/components/scroll-to-top-link";
 import styles from "./intro.module.css";
@@ -8,24 +8,33 @@ export const metadata: Metadata = {
   title: "프로젝트 소개 및 이용 안내",
 };
 
-const steps = [
+const activities = [
   {
     number: "01",
     title: "나의 유형 알아보기",
-    description: "간단한 문항을 통해 나의 완벽주의 유형을 알아봐요.",
-    icon: ClipboardList,
+    description: "유형 테스트로 나의 강점과 어려움을 알아봐요.",
+    href: "/test",
+    action: "유형 테스트 시작하기",
+    icon: Heart,
+    tone: "sage",
   },
   {
     number: "02",
-    title: "나를 이해하기",
-    description: "나의 완벽주의 유형이 가진 특징과 강점, 어려움을 살펴봐요.",
-    icon: BookOpen,
+    title: "안정형으로 한 걸음",
+    description: "내 유형에 따라 나의 사고 습관을 돌아봐요.",
+    href: "/practice",
+    action: "나에게 맞는 마음 연습",
+    icon: Leaf,
+    tone: "peach",
   },
   {
-    number: "03",
-    title: "일상 속 작은 실천",
-    description: "나에게 맞는 실천 방법을 일상에서 시도해 봐요.",
-    icon: Sprout,
+    badge: "매일 조금씩",
+    title: "일상 속 작은 실천.",
+    description: "매일 매일을 나의 속도로. 할 일 리스트를 정리하고 우선순위, 예상시간을 돌아보며 조정해요.",
+    href: "/journal",
+    action: "오늘의 기록 시작하기",
+    icon: NotebookPen,
+    tone: "cream",
   },
 ];
 
@@ -76,26 +85,35 @@ export default function IntroPage() {
       </section>
 
       <section className={styles.guide} aria-labelledby="guide-title">
-        <header className={styles.guideHeading}>
-          <p className={styles.sectionLabel} lang="en">How to use</p>
-          <h2 id="guide-title">이렇게 시작해 보세요</h2>
+        <header className="section-heading">
+          <h2 id="guide-title">나를 돌보는 세 가지 시간</h2>
+          <p>지금 마음이 가는 곳부터 시작해도 괜찮아요.</p>
         </header>
-        <ol className={styles.steps} role="list">
-          {steps.map(({ number, title, description, icon: Icon }) => (
-            <li className={styles.step} key={number}>
-              <span className={styles.icon} aria-hidden="true">
-                <Icon strokeWidth={1.6} />
-              </span>
-              <div className={styles.stepCopy}>
-                <h3>
-                  <span className={styles.stepNumber}>STEP {number}.</span>{" "}
-                  {title}
-                </h3>
-                <p>{description}</p>
+        <div className={`journey-grid ${styles.cards}`}>
+          {activities.map(({ number, badge, title, description, href, action, icon: Icon, tone }) => (
+            <ScrollToTopLink
+              key={href}
+              className={badge ? "journey-card featured" : "journey-card"}
+              href={href}
+            >
+              <div className="journey-card-top">
+                <span className={`round-icon ${tone}`} aria-hidden="true">
+                  <Icon size={23} strokeWidth={1.5} />
+                </span>
+                {badge ? (
+                  <span className="tiny-badge">{badge}</span>
+                ) : (
+                  <span className="card-step" aria-hidden="true">{number}</span>
+                )}
               </div>
-            </li>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <span className="card-link">
+                {action} <ArrowUpRight size={18} aria-hidden="true" />
+              </span>
+            </ScrollToTopLink>
           ))}
-        </ol>
+        </div>
         <ScrollToTopLink
           className={`button primary ${styles.start}`}
           href="/test"
