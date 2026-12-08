@@ -7,7 +7,7 @@ import { ArrowRight, HeartHandshake } from "lucide-react";
 import { profiles } from "@/lib/content";
 import { useApp } from "@/lib/state";
 import { PageIntro, StorageNotice } from "@/components/ui";
-import { TypeSymbol } from "@/components/illustrations";
+import { GrowingIllustration, TypeSymbol } from "@/components/illustrations";
 
 function PracticeContent() {
   const search = useSearchParams();
@@ -24,16 +24,21 @@ function PracticeContent() {
     }));
   return (
     <>
-      <PageIntro
-        eyebrow="안정형 완벽주의로 한 걸음"
-        title="잘하고 싶은 마음에, 여유를 더해요."
-      >
-        <p>
-          지금 내 마음과 가까운 모습을 골라보세요.
-          <br />
-          오늘은 딱 하나만 해봐도 충분해요. 우리가 함께할게요.
-        </p>
-      </PageIntro>
+      <div className="practice-intro">
+        <PageIntro
+          eyebrow="안정형 완벽주의로 한 걸음"
+          title="잘하고 싶은 마음에, 여유를 더해요."
+        >
+          <p>
+            지금 내 마음과 가까운 모습을 골라보세요.
+            <br />
+            오늘은 딱 하나만 해봐도 충분해요. 우리가 함께할게요.
+          </p>
+        </PageIntro>
+        <div className="practice-intro-art">
+          <GrowingIllustration />
+        </div>
+      </div>
       <div className="practice-selector" aria-label="실천 유형 선택">
         {profiles.map((p) => (
           <button

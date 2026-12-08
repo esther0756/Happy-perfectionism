@@ -18,7 +18,6 @@ import {
   type Answer,
 } from "@/config/assessment";
 import { useApp } from "@/lib/state";
-import { GrowingIllustration } from "@/components/illustrations";
 import { AssessmentResult } from "@/components/assessment-result";
 import { Modal, PageIntro } from "@/components/ui";
 
@@ -99,40 +98,35 @@ export default function TestPage() {
       {!quiz.order.length ? (
         <>
           <section className="panel test-intro-card">
-            <div className="test-intro-art">
-              <GrowingIllustration />
+            <h2>
+              잘하고 싶은 마음에도
+              <br />
+              여러 모습이 있어요.
+            </h2>
+            <div className="test-facts">
+              <span>
+                <Check size={17} />
+                20문항 · 1~4점 중 선택
+              </span>
+              <span>
+                <Clock3 size={17} />
+                나를 돌아보는 약 5분의 시간
+              </span>
+              <span>
+                <LockKeyhole size={17} />
+                사이트를 닫으면 응답이 사라져요
+              </span>
             </div>
-            <div>
-              <h2>
-                잘하고 싶은 마음에도
-                <br />
-                여러 모습이 있어요.
-              </h2>
-              <div className="test-facts">
-                <span>
-                  <Check size={17} />
-                  20문항 · 1~4점 중 선택
-                </span>
-                <span>
-                  <Clock3 size={17} />
-                  나를 돌아보는 약 5분의 시간
-                </span>
-                <span>
-                  <LockKeyhole size={17} />
-                  사이트를 닫으면 응답이 사라져요
-                </span>
-              </div>
-              <div className="gentle-note">
-                <Info size={17} />
-                <span>
-                  모든 질문에 답하면 유형별 점수를 합산해 나의 완벽주의 유형을
-                  보여드려요. 나를 이해하는 가벼운 실마리로 만나보세요.
-                </span>
-              </div>
-              <button className="button primary full" onClick={start}>
-                질문 시작하기 <ArrowRight size={17} />
-              </button>
+            <div className="gentle-note">
+              <Info size={17} />
+              <span>
+                모든 질문에 답하면 유형별 점수를 합산해 나의 완벽주의 유형을
+                보여드려요. 나를 이해하는 가벼운 실마리로 만나보세요.
+              </span>
             </div>
+            <button className="button primary full" onClick={start}>
+              질문 시작하기 <ArrowRight size={17} />
+            </button>
           </section>
           <p className="source-note">
             출처: {assessmentConfig.source}

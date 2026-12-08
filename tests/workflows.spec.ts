@@ -419,6 +419,11 @@ for (const viewport of [
       const response = await page.goto(route);
       expect(response?.status()).toBe(200);
       await expect(page.locator("h1")).toHaveCount(1);
+      const growingIllustration = page.getByRole("img", {
+        name: "책 위에서 자라는 식물과 따뜻한 햇살의 그림",
+      });
+      if (route === "/practice/") await expect(growingIllustration).toBeVisible();
+      if (route === "/test/") await expect(growingIllustration).toHaveCount(0);
       await expect(homeLink).toHaveCount(route === "/" ? 0 : 1);
       if (route !== "/") await expect(homeLink).toBeInViewport();
       await page.evaluate(() => document.fonts.ready);

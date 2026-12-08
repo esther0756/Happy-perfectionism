@@ -1011,21 +1011,6 @@ textarea.input {
   max-width: 820px;
   margin: 0 auto;
 }
-.test-intro-card {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 30px;
-}
-.test-intro-art {
-  background: #f1f1e5;
-  border-radius: 9px;
-  padding: 30px 10px;
-}
-.test-intro-art .growing-illustration {
-  width: 100%;
-  margin: 0;
-}
 .test-intro-card h2 {
   margin-bottom: 18px;
   line-height: 1.6;
@@ -1535,6 +1520,26 @@ textarea.input {
   color: #626d57;
   font-size: 14px;
   margin: 18px 0;
+}
+.practice-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 3vw, 36px);
+  margin: 8px 0 26px;
+}
+.practice-intro .page-intro {
+  margin: 0;
+}
+.practice-intro-art {
+  width: clamp(180px, 23vw, 290px);
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f1f1e5;
+}
+.practice-intro-art .growing-illustration {
+  width: 100%;
+  margin: 0;
 }
 .practice-selector {
   display: flex;
@@ -2195,12 +2200,6 @@ textarea.input {
   .practice-grid {
     grid-template-columns: 1fr;
   }
-  .test-intro-card {
-    grid-template-columns: 1fr;
-  }
-  .test-intro-art {
-    display: none;
-  }
   .profile-card {
     padding: 23px;
   }
@@ -2226,6 +2225,13 @@ textarea.input {
   }
 }
 @media (max-width: 720px) {
+  .practice-intro {
+    grid-template-columns: 1fr;
+  }
+  .practice-intro-art {
+    justify-self: center;
+    width: min(65%, 205px);
+  }
   .sidebar {
     transform: translateX(-100%);
     visibility: hidden;
