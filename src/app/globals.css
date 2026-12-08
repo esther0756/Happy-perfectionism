@@ -272,6 +272,16 @@ p {
   align-items: center;
   border-bottom: 1px solid var(--line);
 }
+.topbar.has-home-link {
+  column-gap: 16px;
+}
+.topbar .topbar-home-link {
+  flex: none;
+  min-height: 44px;
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
 .breadcrumb {
   display: flex;
   gap: 13px;
@@ -2382,6 +2392,18 @@ textarea.input {
   }
 }
 @media (max-width: 520px) {
+  .topbar.has-home-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 10px;
+    height: auto;
+    min-height: 64px;
+    padding-block: 4px 8px;
+  }
+  .has-home-link .topbar-message {
+    grid-column: 2;
+    justify-self: end;
+  }
   .main-content {
     padding: 18px 16px 30px;
   }

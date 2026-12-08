@@ -399,6 +399,9 @@ for (const viewport of [
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize(viewport);
+    const homeLink = page.getByRole("banner").getByRole("link", {
+      name: "첫 화면으로 돌아가기",
+    });
     for (const route of [
       "/",
       "/intro/",
@@ -413,6 +416,8 @@ for (const viewport of [
       const response = await page.goto(route);
       expect(response?.status()).toBe(200);
       await expect(page.locator("h1")).toHaveCount(1);
+      await expect(homeLink).toHaveCount(route === "/" ? 0 : 1);
+      if (route !== "/") await expect(homeLink).toBeInViewport();
       await page.evaluate(() => document.fonts.ready);
       expect(
         await page.evaluate(
@@ -452,6 +457,10 @@ for (const viewport of [
     await start.click();
     await expect(page).toHaveURL(/\/test\/$/);
     await expect(page.getByRole("button", { name: "질문 시작하기" })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await homeLink.click();
+    await expect(entry).toBeInViewport();
+    await expect(homeLink).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
     if (viewport.width < 720) {

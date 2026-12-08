@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
+  ArrowLeft,
   ArrowUpRight,
   BookOpen,
   ChevronRight,
@@ -18,6 +19,7 @@ import {
 } from "lucide-react";
 import { BrandMark } from "./illustrations";
 import { RestTimer } from "./rest-timer";
+import { ScrollToTopLink } from "./scroll-to-top-link";
 import { SaveStatus } from "./ui";
 
 const navigation = [
@@ -31,6 +33,7 @@ const navigation = [
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const showHomeLink = pathname !== "/";
   const recordPage = ["/journal", "/practice", "/about-me", "/privacy"].some(
     (path) => pathname.startsWith(path),
   );
@@ -162,7 +165,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
       <div className="main-shell" inert={menuOpen}>
-        <header className="topbar">
+        <header className={showHomeLink ? "topbar has-home-link" : "topbar"}>
           <div className="breadcrumb">
             <button
               ref={menuButton}
@@ -177,6 +180,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <ChevronRight size={13} />
             <span>{breadcrumb}</span>
           </div>
+          {showHomeLink && (
+            <ScrollToTopLink className="text-link topbar-home-link" href="/">
+              <ArrowLeft size={15} aria-hidden="true" />
+              첫 화면으로 돌아가기
+            </ScrollToTopLink>
+          )}
           <div className="topbar-message">
             {recordPage ? (
               <SaveStatus />
