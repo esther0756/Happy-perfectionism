@@ -99,7 +99,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     pathname === "/intro" || pathname === "/intro/"
       ? (
           <>
-            <strong>나의 작은 출발</strong>{" "}
+            <strong>나의 작은 출발</strong>{" - "}
             <span>프로젝트 소개 및 이용 안내</span>
           </>
         )
