@@ -97,7 +97,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
   );
   const breadcrumb =
     pathname === "/intro" || pathname === "/intro/"
-      ? "프로젝트 소개 및 이용 안내"
+      ? (
+          <>
+            <strong>나의 작은 출발</strong>{" "}
+            <span>프로젝트 소개 및 이용 안내</span>
+          </>
+        )
       : (active?.label ?? "기록과 개인정보");
   return (
     <div className="app-shell">
