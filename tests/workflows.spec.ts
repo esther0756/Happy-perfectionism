@@ -343,7 +343,7 @@ test("모바일 메뉴를 닫아도 휴식 알림이 나타나고 키보드로 �
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/intro/");
   await page.getByRole("button", { name: "메뉴 열기" }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "메뉴 열기" })).toBeFocused();
@@ -351,6 +351,9 @@ test("모바일 메뉴를 닫아도 휴식 알림이 나타나고 키보드로 �
   await page.getByRole("button", { name: /쉼도 계획의 일부예요/ }).click();
   await page.getByRole("button", { name: "휴식 알림 시작" }).click();
   await page.locator(".mobile-menu-close").click();
+  await expect(page.getByText("25:00")).toBeVisible();
+  await page.getByRole("link", { name: "첫 화면으로 돌아가기" }).click();
+  await page.getByRole("link", { name: "입장하기", exact: true }).click();
   await expect(page.getByText("25:00")).toBeVisible();
   await page.clock.fastForward(25 * 60 * 1000);
   await expect(
@@ -433,10 +436,12 @@ for (const viewport of [
         });
     }
     await page.goto("/");
-    await page.evaluate(() => window.scrollTo({ top: 50, behavior: "instant" }));
-    const entry = page.getByRole("link", { name: "나의 완벽주의 유형 알아보기" });
+    const entry = page.getByRole("link", { name: "입장하기", exact: true });
     await expect(entry).toBeInViewport();
-    expect(await page.evaluate(() => window.scrollY)).toBe(50);
+    await expect(page.getByRole("link")).toHaveCount(1);
+    await expect(page.getByRole("banner")).toHaveCount(0);
+    await expect(page.getByRole("navigation")).toHaveCount(0);
+    await expect(page.getByRole("contentinfo")).toHaveCount(0);
     await entry.click();
     await expect(page).toHaveURL(/\/intro\/$/);
     await expect(page.getByText("프로젝트 소개 및 이용 안내", { exact: true }))
@@ -464,6 +469,7 @@ for (const viewport of [
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
     if (viewport.width < 720) {
+      await entry.click();
       await page.getByRole("button", { name: "메뉴 열기" }).click();
       await page
         .getByRole("navigation", { name: "주요 메뉴" })

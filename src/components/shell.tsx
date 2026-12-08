@@ -33,11 +33,12 @@ const navigation = [
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const showHomeLink = pathname !== "/";
+  const isEntrance = pathname === "/";
   const recordPage = ["/journal", "/practice", "/about-me", "/privacy"].some(
     (path) => pathname.startsWith(path),
   );
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuRequested, setMenuOpen] = useState(false);
+  const menuOpen = menuRequested && !isEntrance;
   const sidebar = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -65,8 +66,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
     const closeOnDesktop = () => {
       if (query.matches) setMenuOpen(false);
     };
+    const closeOnHistoryNavigation = () => setMenuOpen(false);
     query.addEventListener("change", closeOnDesktop);
-    return () => query.removeEventListener("change", closeOnDesktop);
+    window.addEventListener("popstate", closeOnHistoryNavigation);
+    return () => {
+      query.removeEventListener("change", closeOnDesktop);
+      window.removeEventListener("popstate", closeOnHistoryNavigation);
+    };
   }, []);
   const menuKeys = (event: KeyboardEvent<HTMLElement>) => {
     if (!menuOpen) return;
@@ -95,7 +101,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       : (active?.label ?? "기록과 개인정보");
   return (
     <div className="app-shell">
-      <a href="#main" className="skip-link">
+      <a href="#main" className="skip-link" hidden={isEntrance}>
         본문으로 건너뛰기
       </a>
       {menuOpen && (
@@ -107,6 +113,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       )}
       <aside
         ref={sidebar}
+        hidden={isEntrance}
         className={`sidebar ${menuOpen ? "open" : ""}`}
         role={menuOpen ? "dialog" : undefined}
         aria-modal={menuOpen || undefined}
@@ -164,8 +171,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
       </aside>
-      <div className="main-shell" inert={menuOpen}>
-        <header className={showHomeLink ? "topbar has-home-link" : "topbar"}>
+      <div className={isEntrance ? undefined : "main-shell"} inert={menuOpen}>
+        <header className="topbar has-home-link" hidden={isEntrance}>
           <div className="breadcrumb">
             <button
               ref={menuButton}
@@ -180,12 +187,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <ChevronRight size={13} />
             <span>{breadcrumb}</span>
           </div>
-          {showHomeLink && (
-            <ScrollToTopLink className="text-link topbar-home-link" href="/">
-              <ArrowLeft size={15} aria-hidden="true" />
-              첫 화면으로 돌아가기
-            </ScrollToTopLink>
-          )}
+          <ScrollToTopLink className="text-link topbar-home-link" href="/">
+            <ArrowLeft size={15} aria-hidden="true" />
+            첫 화면으로 돌아가기
+          </ScrollToTopLink>
           <div className="topbar-message">
             {recordPage ? (
               <SaveStatus />
@@ -197,10 +202,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
             )}
           </div>
         </header>
-        <main id="main" className="main-content" tabIndex={-1}>
+        <main id="main" className={isEntrance ? undefined : "main-content"} tabIndex={-1}>
           {children}
         </main>
-        <footer className="footer">
+        <footer className="footer" hidden={isEntrance}>
           <span>행복한 완벽주의</span>
           <p>
             대학생들을 위한 자기이해•성장 프로젝트. 서울대학교 사범대학 과목{" "}
