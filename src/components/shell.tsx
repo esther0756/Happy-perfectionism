@@ -12,6 +12,7 @@ import {
   Home,
   LayoutGrid,
   Menu,
+  MessageCircle,
   NotebookPen,
   Sprout,
   Sun,
@@ -209,9 +210,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <RestTimer />
           <div className="sidebar-note">
             <span className="little-line" />
-            완벽하지 않아도,
-            <br />
-            충분히 괜찮은 우리.
+            <a className="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfuJ-5Njjrdm5OVXsylzIyGY-0bqUSCz6dRzRBwbQxLQX5T-w/viewform"
+              target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={16} aria-hidden="true" /> 의견 보내기
+              <ArrowUpRight size={13} aria-hidden="true" />
+              <span className="sr-only">(새 탭)</span>
+            </a>
           </div>
           <Link
             href="/privacy"
