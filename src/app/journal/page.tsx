@@ -309,7 +309,7 @@ function JournalContent() {
             <div className="panel-heading">
               <h2>
                 <ListTodo size={20} />
-                지금 해야 할 일
+                오늘 해야 할 일
               </h2>
               <button
                 className="button primary small"
@@ -320,7 +320,9 @@ function JournalContent() {
               </button>
             </div>
             <p className="panel-description">
-              할 일 리스트로 유용해요. 나의 가치와 에너지를 생각하며 우선순위를 매겨보고, 도움을 청할 대상도 생각해볼 수 있어요.
+              일상에서 할 일 체크리스트로 활용해 보세요.
+              <br />
+              나의 가치를 고려해 우선순위를 정하고, 에너지에 따라 다른 사람의 도움을 받거나 역할을 나누는 방법도 생각해볼 수 있어요.
             </p>
             {data.values.length > 0 && (
               <div className="gentle-note mb-5">
