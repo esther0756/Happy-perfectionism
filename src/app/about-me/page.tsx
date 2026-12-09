@@ -15,9 +15,9 @@ import { useApp } from "@/lib/state";
 import { PageIntro, StorageNotice } from "@/components/ui";
 
 const levels = [
-  "충분히 쉬고 싶어요",
+  "쉴 시간이 많이 필요한 편이에요",
   "에너지가 조금 부족해요",
-  "차분하게 해볼 만해요",
+  "일상을 꾸려갈 만큼 있어요",
   "여유가 있는 편이에요",
   "에너지가 넉넉해요",
 ];
@@ -86,15 +86,15 @@ export default function AboutMePage() {
         <div className="panel-heading">
           <h2>
             <BatteryMedium size={21} />
-            나의 에너지 총량 돌아보기
+            요즘 나의 평균 에너지 돌아보기
           </h2>
         </div>
         <p className="panel-description">
-          매일 쓸 수 있는 에너지는 달라요. 오늘의 나에게 맞는 양을 살펴봐요.
+          요즘의 일상을 떠올려 보세요. 평소에 쓸 수 있는 에너지가 어느 정도인지 골라보세요.
         </p>
         <div className="energy-range">
           <label htmlFor="energy-level">
-            <span>오늘 내가 느끼는 에너지는?</span>
+            <span>요즘 나는 대체로 에너지가 얼마나 있나요?</span>
             <strong>{data.energy.level} / 5</strong>
           </label>
           <input
@@ -113,7 +113,7 @@ export default function AboutMePage() {
             }
           />
           <div className="range-labels">
-            <span>충분히 쉬고 싶어요</span>
+            <span>{levels[0]}</span>
             <span>에너지가 넉넉해요</span>
           </div>
           <p className="fine-print mt-3" aria-live="polite">
