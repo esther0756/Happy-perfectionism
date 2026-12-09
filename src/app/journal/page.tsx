@@ -231,8 +231,6 @@ function JournalContent() {
             {selectedExercises.map((exercise, index) => (
               <article className="journal-exercise" key={exercise.title}>
                 <h3>{index + 1}. {exercise.title}</h3>
-                {exercise.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-                <p className="journal-exercise-action"><strong>오늘의 실천:</strong> {exercise.action}</p>
                 <button
                   className="button secondary small"
                   type="button"

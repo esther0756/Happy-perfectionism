@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 const cases = [
-  { slug: "controlling", name: "감독형", insight: "자신의 기준과 타인의 기준이 다를 수 있다는 사실", exercise: "반드시 필요한 기준과 개인적인 선호를 구분해 보세요." },
-  { slug: "self-critical", name: "자책형", insight: "자신의 가치를 끊임없이 증명해야 한다는 부담", exercise: "사실과 자기비판을 구분해 보세요." },
-  { slug: "balanced", name: "안정형", insight: "경험을 바탕으로 다음 행동을 조정할 수 있다는 점", exercise: "결과뿐 아니라 과정에서 얻은 것도 기록해 보세요." },
+  { slug: "controlling", name: "감독형", insight: "자신의 기준과 타인의 기준이 다를 수 있다는 사실", exercise: "필수 조건과 선호 구분" },
+  { slug: "self-critical", name: "자책형", insight: "자신의 가치를 끊임없이 증명해야 한다는 부담", exercise: "사실과 자기비판 구분" },
+  { slug: "balanced", name: "안정형", insight: "경험을 바탕으로 다음 행동을 조정할 수 있다는 점", exercise: "성취와 배움 기록" },
 ] as const;
 
 for (const example of cases) {
