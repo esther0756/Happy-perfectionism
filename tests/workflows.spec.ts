@@ -157,11 +157,36 @@ test("섞인 문항의 정확한 결과, 2점 이내 둘째 유형, 응답 수�
   await expect(
     page.getByText("2개 유형이 16점으로 같아요.", { exact: false }),
   ).toBeVisible();
+  await page.locator(".result-primary").last().getByRole("link", { name: "이 유형 더 알아보기" }).click();
+  await page.getByRole("button", { name: "자책형 유형을 기록에 저장하기" }).click();
+  await page.goto("/types/");
+  const myType = page.getByRole("link", { name: "나의 유형 알아보기", exact: true });
+  await myType.click();
+  await expect(page).toHaveURL(/\/types\/self-critical\/$/);
+  await page.goto("/test/");
   await page.reload();
   await expect(
     page.getByRole("button", { name: "질문 시작하기" }),
   ).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("유형 안내의 내 유형 버튼은 미검사 시 테스트로 연결하고 화면에 맞춰 배치한다", async ({ page }) => {
+  await page.goto("/types/avoidant/");
+  await page.getByRole("button", { name: "회피형 유형을 기록에 저장하기" }).click();
+  await page.goto("/types/");
+  const link = page.getByRole("link", { name: "나의 유형 알아보기", exact: true });
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const intro = await page.locator(".types-heading .page-intro").boundingBox();
+    const button = await link.boundingBox();
+    expect(intro).toBeTruthy();
+    expect(button).toBeTruthy();
+    if (width > 720) expect(button!.x).toBeGreaterThanOrEqual(intro!.x + intro!.width);
+    else expect(button!.y).toBeGreaterThanOrEqual(intro!.y + intro!.height);
+  }
+  await link.click();
+  await expect(page.getByRole("button", { name: "질문 시작하기" })).toBeVisible();
 });
 
 test("할 일 수정·우선순위·일정·날짜별 회고·보관·전체 삭제", async ({

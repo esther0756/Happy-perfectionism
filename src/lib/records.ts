@@ -25,6 +25,7 @@ export const dataSchema = z.object({
   version: z.literal(1),
   // Optional on older saved records and backups: existing data remains readable.
   selectedProfile: z.enum(["avoidant", "controlling", "self-critical", "balanced"]).nullable().default(null),
+  profileFromAssessment: z.boolean().optional(),
   values: z
     .array(z.string().refine((value) => values.includes(value)))
     .max(3)

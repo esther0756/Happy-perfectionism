@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { Answers } from "@/config/assessment";
+import { getAssessmentOutcome, type Answers } from "@/config/assessment";
 import {
   dataSchema,
   disabledRecords,
@@ -43,6 +43,7 @@ type RecordState = {
 };
 type AppContextValue = RecordState & {
   update: (fn: (data: AppData) => AppData) => void;
+  selectProfile: (slug: AppData["selectedProfile"]) => void;
   setPersist: (on: boolean) => boolean;
   clear: () => boolean;
   restore: (data: AppData) => void;
@@ -179,6 +180,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
     else publish(next);
   };
 
+  const selectProfile = (slug: AppData["selectedProfile"]) => {
+    const outcome = quiz.completed ? getAssessmentOutcome(quiz.answers) : null;
+    const matchesResult = outcome?.status === "complete" &&
+      outcome.primary.some((score) => score.type === slug);
+    update((data) => ({
+      ...data,
+      selectedProfile: slug,
+      profileFromAssessment: matchesResult ||
+        (slug === data.selectedProfile && data.profileFromAssessment === true),
+    }));
+  };
+
   const setPersist = (on: boolean) => {
     if (!current.current.ready) return false;
     if (on) return save(current.current);
@@ -236,7 +249,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   return (
     <AppContext.Provider
-      value={{ ...state, update, setPersist, clear, restore, quiz, setQuiz }}
+      value={{ ...state, update, selectProfile, setPersist, clear, restore, quiz, setQuiz }}
     >
       {children}
     </AppContext.Provider>

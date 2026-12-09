@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { profiles } from "@/lib/content";
+import { MyTypeLink } from "@/components/my-type-link";
 import { TypeSymbol } from "@/components/illustrations";
 import { PageIntro } from "@/components/ui";
 import { assessmentConfig } from "@/config/assessment";
@@ -10,16 +11,19 @@ export const metadata = { title: "네 가지 완벽주의" };
 export default function TypesPage() {
   return (
     <>
-      <PageIntro
-        eyebrow="서로 다른 네 가지 마음"
-        title="완벽주의에는 여러 모습이 있어요."
-      >
-        <p>
-          어떤 모습은 익숙하고, 어떤 모습은 낯설 수 있어요.
-          <br />
-          이는 검사 결과가 아닌 유형 안내예요. 마음이 가는 유형부터 읽어보세요.
-        </p>
-      </PageIntro>
+      <div className="types-heading">
+        <PageIntro
+          eyebrow="서로 다른 네 가지 마음"
+          title="완벽주의에는 여러 모습이 있어요."
+        >
+          <p>
+            어떤 모습은 익숙하고, 어떤 모습은 낯설 수 있어요.
+            <br />
+            이는 검사 결과가 아닌 유형 안내예요. 마음이 가는 유형부터 읽어보세요.
+          </p>
+        </PageIntro>
+        <MyTypeLink />
+      </div>
       <div className="profile-grid">
         {profiles.map((p) => (
           <Link

@@ -5,7 +5,7 @@ import { profiles, type ProfileSlug } from "@/lib/content";
 import { Check } from "lucide-react";
 
 export function SaveProfileButton({ slug }: { slug: ProfileSlug }) {
-  const { data, update, ready, persist, storageError } = useApp();
+  const { data, selectProfile, ready, persist, storageError } = useApp();
   const selected = data.selectedProfile === slug;
   const name = profiles.find((profile) => profile.slug === slug)?.name ?? "";
   return (
@@ -15,7 +15,7 @@ export function SaveProfileButton({ slug }: { slug: ProfileSlug }) {
         className={`button ${selected ? "secondary" : "primary"}`}
         disabled={!ready}
         aria-pressed={selected}
-        onClick={() => update((current) => ({ ...current, selectedProfile: slug }))}
+        onClick={() => selectProfile(slug)}
       >
         {selected ? <Check size={16} aria-hidden="true" /> : null}
         {selected ? `${name} 유형 선택됨` : `${name} 유형을 기록에 저장하기`}

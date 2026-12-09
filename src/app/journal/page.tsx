@@ -49,7 +49,7 @@ function timeEnd(task: Task) {
 }
 
 function JournalContent() {
-  const { data, update, ready } = useApp();
+  const { data, update, selectProfile, ready } = useApp();
   const search = useSearchParams();
   const [date, setDate] = useState("");
   const [taskForm, setTaskForm] = useState<Task | null>(null);
@@ -217,12 +217,7 @@ function JournalContent() {
             aria-label="기록용 완벽주의 유형 선택"
             value={data.selectedProfile ?? ""}
             onChange={(event) =>
-              update((d) => ({
-                ...d,
-                selectedProfile: event.target.value
-                  ? (event.target.value as typeof d.selectedProfile)
-                  : null,
-              }))
+              selectProfile((event.target.value || null) as typeof data.selectedProfile)
             }
           >
             <option value="">선택하지 않음</option>

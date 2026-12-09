@@ -775,6 +775,25 @@ p {
 .home-bottom > a {
   margin-left: auto;
 }
+.types-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 8px 0 31px;
+}
+.types-heading .page-intro {
+  margin: 0;
+}
+.types-heading .button {
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  .types-heading {
+    flex-direction: column;
+    gap: 14px;
+  }
+}
 .page-intro {
   margin: 8px 0 31px;
 }
