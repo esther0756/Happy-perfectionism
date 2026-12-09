@@ -1150,7 +1150,6 @@ textarea.input {
   font-size: 23px;
   line-height: 1.75;
   font-weight: 500;
-  min-height: 92px;
 }
 .answer-options {
   display: grid;
@@ -1158,7 +1157,7 @@ textarea.input {
   gap: 14px;
   border: 0;
   padding: 0;
-  margin: 35px 0 18px;
+  margin: 18px 0;
 }
 .answer-option {
   padding: 21px 10px;
@@ -2690,12 +2689,10 @@ textarea.input {
   }
   .question-title {
     font-size: 20px;
-    min-height: 112px;
   }
   .answer-options {
     grid-template-columns: repeat(2, 1fr);
     gap: 11px;
-    margin-top: 25px;
   }
   .answer-option {
     padding: 16px 9px;
