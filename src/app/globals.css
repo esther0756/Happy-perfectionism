@@ -1244,6 +1244,13 @@ textarea.input {
 .response-list {
   margin-top: 25px;
 }
+.button.result-save {
+  margin-inline-start: auto;
+  align-self: flex-end;
+  color: #4f504e;
+  border: 1px solid #cacbc7;
+  background: #eeefec;
+}
 .assessment-result {
   display: grid;
   gap: 22px;

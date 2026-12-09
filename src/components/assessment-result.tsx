@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { useApp } from "@/lib/state";
 import Link from "next/link";
 import { ArrowRight, Leaf } from "lucide-react";
 import {
@@ -12,6 +14,11 @@ export function AssessmentResult({
 }: {
   outcome: CompletedAssessment;
 }) {
+  const { data, ready, persist, storageError, update } = useApp();
+  const [saveRequested, setSaveRequested] = useState(false);
+  const totals = Object.fromEntries(outcome.scores.map(score => [score.type, score.total])) as
+    NonNullable<typeof data.savedResultTotals>;
+  const matchesSaved = outcome.scores.every(score => data.savedResultTotals?.[score.type] === score.total);
   const tied = outcome.primary.length > 1;
   return (
     <div className="assessment-result">
@@ -35,6 +42,8 @@ export function AssessmentResult({
             const profile = profiles.find(
               (profile) => profile.slug === score.type,
             )!;
+            const saved = persist && !storageError && matchesSaved &&
+              data.profileFromAssessment && data.selectedProfile === score.type;
             return (
               <article
                 key={score.type}
@@ -80,7 +89,28 @@ export function AssessmentResult({
                     <Leaf size={16} />
                     나에게 맞는 마음 연습
                   </Link>
+                  <button
+                    type="button"
+                    className="button small result-save"
+                    disabled={!ready || saved === true}
+                    onClick={() => {
+                      setSaveRequested(true);
+                      if (persist) update(current => ({
+                        ...current,
+                        selectedProfile: score.type,
+                        profileFromAssessment: true,
+                        savedResultTotals: totals,
+                      }));
+                    }}
+                  >
+                    {saved ? "결과 저장됨" : "결과 저장하기"}
+                  </button>
                 </div>
+                {saveRequested && (!persist || storageError) && (
+                  <p className="fine-print" role="status">
+                    {storageError || <>같은 브라우저에서 결과를 다시 보려면 <Link href="/privacy">저장 설정</Link>에서 활동 기록 보관을 켠 뒤 저장해 주세요.</>}
+                  </p>
+                )}
               </article>
             );
           })}

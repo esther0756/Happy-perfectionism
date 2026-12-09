@@ -157,17 +157,25 @@ test("섞인 문항의 정확한 결과, 2점 이내 둘째 유형, 응답 수�
   await expect(
     page.getByText("2개 유형이 16점으로 같아요.", { exact: false }),
   ).toBeVisible();
+  const revisit = await page.context().newPage();
+  await revisit.goto("/test/");
+  await expect(revisit.getByRole("button", { name: "질문 시작하기" })).toBeVisible();
+  await revisit.close();
+  const scoresBeforeSave = await page.locator(".result-score-list").innerText();
+  await page.locator(".result-primary").last().getByRole("button", { name: "결과 저장하기" }).click();
+  await expect(page.getByRole("button", { name: "결과 저장됨" })).toBeDisabled();
   await page.locator(".result-primary").last().getByRole("link", { name: "이 유형 더 알아보기" }).click();
-  await page.getByRole("button", { name: "자책형 유형을 기록에 저장하기" }).click();
+  await expect(page.getByRole("button", { name: "자책형 유형 선택됨" })).toBeVisible();
   await page.goto("/types/");
   const myType = page.getByRole("link", { name: "나의 유형 알아보기", exact: true });
   await myType.click();
   await expect(page).toHaveURL(/\/types\/self-critical\/$/);
   await page.goto("/test/");
   await page.reload();
-  await expect(
-    page.getByRole("button", { name: "질문 시작하기" }),
-  ).toBeVisible();
+  await expect(page.locator(".result-score-list")).toHaveText(scoresBeforeSave.replace(/\s+/g, " "), { useInnerText: true });
+  await expect(page.locator(".result-primary h3")).toHaveText(["회피형 완벽주의", "자책형 완벽주의"]);
+  await expect(page.getByRole("button", { name: "응답 수정하기" })).toHaveCount(0);
+  expect(await page.evaluate(key => localStorage.getItem(key), storageKey)).not.toContain("answers");
   expect(errors).toEqual([]);
 });
 

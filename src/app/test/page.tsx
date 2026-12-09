@@ -14,6 +14,7 @@ import {
 import {
   assessmentConfig,
   getAssessmentOutcome,
+  rankAssessmentTotals,
   questions,
   shuffledQuestionIds,
   type Answer,
@@ -23,7 +24,7 @@ import { AssessmentResult } from "@/components/assessment-result";
 import { Modal, PageIntro } from "@/components/ui";
 
 export default function TestPage() {
-  const { quiz, setQuiz } = useApp();
+  const { quiz, setQuiz, data } = useApp();
   const [confirmRestart, setConfirmRestart] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -37,7 +38,10 @@ export default function TestPage() {
   const answered = Object.keys(quiz.answers).length;
   const question = questions.find((q) => q.id === quiz.order[quiz.index]);
   const outcome = getAssessmentOutcome(quiz.answers);
-  const showResult = quiz.completed && outcome.status === "complete";
+  const savedTotals = data.savedResultTotals;
+  const result = quiz.completed && outcome.status === "complete" ? outcome
+    : !quiz.order.length && savedTotals ? rankAssessmentTotals(type => savedTotals[type]) : null;
+  const showResult = !!result;
   const start = () => {
     cancelAdvance();
     setQuiz({
@@ -96,7 +100,7 @@ export default function TestPage() {
             : "정답은 없어요. 요즘 나의 모습과 가장 가까운 쪽을 골라주세요."}
         </p>
       </PageIntro>
-      {!quiz.order.length ? (
+      {!quiz.order.length && !result ? (
         <>
           <section className="panel test-intro-card">
             <Image
@@ -143,10 +147,10 @@ export default function TestPage() {
             전문적인 심리 진단은 아니지만, 나를 돌아보는 데 도움이 될 수 있어요.
           </p>
         </>
-      ) : showResult ? (
+      ) : result ? (
         <>
-          <AssessmentResult outcome={outcome} />
-          <details className="response-list">
+          <AssessmentResult outcome={result} />
+          {quiz.completed && <details className="response-list">
             <summary>내가 선택한 응답 다시 살펴보기</summary>
             {questions.map((q) => (
               <div className="response-item" key={q.id}>
@@ -154,9 +158,9 @@ export default function TestPage() {
                 <strong>{quiz.answers[q.id]} / 4</strong>
               </div>
             ))}
-          </details>
+          </details>}
           <div className="button-row">
-            <button
+            {quiz.completed && <button
               className="button ghost small"
               onClick={() => {
                 setQuiz((q) => ({ ...q, completed: false, index: 0 }));
@@ -164,7 +168,7 @@ export default function TestPage() {
             >
               <ArrowLeft size={14} />
               응답 수정하기
-            </button>
+            </button>}
             <button
               className="button ghost small"
               onClick={() => setConfirmRestart(true)}

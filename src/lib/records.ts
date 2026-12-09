@@ -21,10 +21,15 @@ const daySchema = z.object({
   mood: z.string().max(30),
   reflection: z.string().max(3000),
 });
+const typeTotal = z.number().int().min(5).max(20);
+const resultTotalsSchema = z.object({
+  avoidant: typeTotal, controlling: typeTotal, "self-critical": typeTotal, balanced: typeTotal,
+});
 export const dataSchema = z.object({
   version: z.literal(1),
   // Optional on older saved records and backups: existing data remains readable.
   selectedProfile: z.enum(["avoidant", "controlling", "self-critical", "balanced"]).nullable().default(null),
+  savedResultTotals: resultTotalsSchema.optional(),
   profileFromAssessment: z.boolean().optional(),
   values: z
     .array(z.string().refine((value) => values.includes(value)))

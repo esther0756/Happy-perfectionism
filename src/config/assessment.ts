@@ -97,15 +97,18 @@ export function getAssessmentOutcome(answers: Answers): AssessmentOutcome {
   ).length;
   if (answered !== questions.length) return { status: "incomplete", answered };
 
+  return rankAssessmentTotals((type) =>
+    assessmentConfig.groups[type].reduce((sum, id) => sum + answers[id]!, 0),
+  );
+}
+
+export function rankAssessmentTotals(totalFor: (type: ProfileSlug) => number): CompletedAssessment {
   // Display order never participates in scoring; each answer belongs to its source ID.
   const types = Object.keys(assessmentConfig.groups) as ProfileSlug[];
   const totals = types
     .map((type) => ({
       type,
-      total: assessmentConfig.groups[type].reduce(
-        (sum, id) => sum + answers[id]!,
-        0,
-      ),
+      total: totalFor(type),
       max: assessmentConfig.groups[type].length * 4,
     }))
     .sort((a, b) => b.total - a.total);
@@ -125,7 +128,7 @@ export function getAssessmentOutcome(answers: Answers): AssessmentOutcome {
       : [];
   return {
     status: "complete",
-    answered,
+    answered: questions.length,
     scores,
     primary,
     secondary,
