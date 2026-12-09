@@ -276,7 +276,7 @@ export default function TestPage() {
               </div>
             </section>
             <p className="quiz-bottom">
-              잠시 돌아가도 괜찮아요. 이전 질문의 답은 유지돼요.
+              이전 질문의 답변은 유지되니 수정이 가능합니다.
               <br />
               새로고침하거나 사이트를 닫으면 응답이 사라져요.
             </p>
