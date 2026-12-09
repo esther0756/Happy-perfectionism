@@ -6,7 +6,9 @@ import {
   ArrowUpRight,
   BatteryMedium,
   Heart,
-  Landmark,
+  Compass,
+  GraduationCap,
+  ScanFace,
 } from "lucide-react";
 import { ValuePicker } from "@/components/value-picker";
 import { useApp } from "@/lib/state";
@@ -18,6 +20,35 @@ const levels = [
   "일상을 꾸려갈 만큼 있어요",
   "여유가 있는 편이에요",
   "에너지가 넉넉해요",
+];
+
+const resources = [
+  {
+    title: "커리어넷",
+    icon: Compass,
+    description: "진로심리검사로 나의 흥미와 적성을 살펴보세요.",
+    href: "https://www.career.go.kr/cloud/w/main/home",
+    linkLabel: "커리어넷 둘러보기",
+  },
+  {
+    title: "MBTI",
+    icon: ScanFace,
+    description: "16Personalities의 무료 성격 유형 검사로 나의 성향을 돌아보세요.",
+    href: "https://www.16personalities.com/ko/%EB%AC%B4%EB%A3%8C-%EC%84%B1%EA%B2%A9-%EC%9C%A0%ED%98%95-%EA%B2%80%EC%82%AC",
+    linkLabel: "성격 유형 검사하기",
+  },
+  {
+    title: "국립정신건강센터",
+    icon: Heart,
+    description: "마음 건강에 관한 정보와 지원 서비스를 살펴보세요.",
+    href: "https://www.ncmh.go.kr/ncmh/main.do",
+    linkLabel: "국립정신건강센터 둘러보기",
+  },
+  {
+    title: "학교에서 제공하는 심리 검사",
+    icon: GraduationCap,
+    description: "우리 학교 상담실이나 학생상담센터에 어떤 심리 검사가 있는지, 어떻게 신청하는지 문의해 보세요.",
+  },
 ];
 
 export default function AboutMePage() {
@@ -118,49 +149,32 @@ export default function AboutMePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow">조금 더 깊이 알아가고 싶다면</span>
-            <h2>학교 안에서도 도움을 만날 수 있어요.</h2>
+            <h2>다양한 도움을 받을 수 있어요</h2>
           </div>
         </div>
         <div className="resource-grid">
-          <article className="resource-card">
-            <Landmark size={25} strokeWidth={1.5} />
-            <div>
-              <h3>서울대학교 경력개발센터</h3>
-              <p>MBTI 등 진로·자기이해 검사와 상담 안내를 확인해보세요.</p>
-              <a
-                href="https://career.snu.ac.kr/"
-                target="_blank"
-                rel="noopener noreferrer"
-                referrerPolicy="no-referrer"
-                className="text-link"
-              >
-                경력개발센터 안내 보기 <ArrowUpRight size={15} />
-                <span className="sr-only">(새 탭)</span>
-              </a>
-            </div>
-          </article>
-          <article className="resource-card">
-            <Heart size={25} strokeWidth={1.5} />
-            <div>
-              <h3>서울대학교 대학생활문화원</h3>
-              <p>심리검사와 개인 상담의 신청 절차를 확인해보세요.</p>
-              <a
-                href="https://snucounsel.snu.ac.kr/"
-                target="_blank"
-                rel="noopener noreferrer"
-                referrerPolicy="no-referrer"
-                className="text-link"
-              >
-                심리검사 신청 안내 보기 <ArrowUpRight size={15} />
-                <span className="sr-only">(새 탭)</span>
-              </a>
-            </div>
-          </article>
+          {resources.map(({ title, icon: Icon, description, href, linkLabel }) => (
+            <article className="resource-card" key={title}>
+              <Icon size={25} strokeWidth={1.5} aria-hidden="true" />
+              <div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                {href && (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerPolicy="no-referrer"
+                    className="text-link"
+                  >
+                    {linkLabel} <ArrowUpRight size={15} />
+                    <span className="sr-only">(새 탭)</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
-        <p className="source-note">
-          기관의 공식 홈페이지로 이동합니다. 프로그램 운영 여부, 신청 자격과
-          일정은 해당 기관에서 확인해주세요.
-        </p>
       </section>
       <StorageNotice />
     </>
