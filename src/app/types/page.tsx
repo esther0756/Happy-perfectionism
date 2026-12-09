@@ -6,14 +6,14 @@ import { TypeSymbol } from "@/components/illustrations";
 import { PageIntro } from "@/components/ui";
 import { assessmentConfig } from "@/config/assessment";
 
-export const metadata = { title: "네 가지 완벽주의" };
+export const metadata = { title: "다섯 가지 완벽주의" };
 
 export default function TypesPage() {
   return (
     <>
       <div className="types-heading">
         <PageIntro
-          eyebrow="서로 다른 네 가지 마음"
+          eyebrow="서로 다른 다섯 가지 마음"
           title="완벽주의에는 여러 모습이 있어요."
         >
           <p>
@@ -33,8 +33,8 @@ export default function TypesPage() {
           >
             <TypeSymbol symbol={p.symbol} />
             <h2>{p.name} 완벽주의</h2>
-            <blockquote>“{p.quote}”</blockquote>
-            <p>{p.description}</p>
+            {p.quote && <blockquote>“{p.quote}”</blockquote>}
+            {p.description && <p>{p.description}</p>}
             <span className="card-link">
               이 마음 더 알아보기 <ArrowRight size={17} />
             </span>
@@ -43,7 +43,7 @@ export default function TypesPage() {
       </div>
       <div className="profile-source">
         <p className="fine-print">
-          유형의 기본 틀: {assessmentConfig.source}
+          1~20번 문항의 유형 분류: {assessmentConfig.source}
           <br />
           강점과 실천 제안은 자기이해를 돕기 위한 편집 내용입니다. 유형은 고정된
           성격이나 임상 진단이 아니며, 상황에 따라 여러 모습이 함께 나타날 수

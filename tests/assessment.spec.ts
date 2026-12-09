@@ -2,19 +2,20 @@ import { test, expect } from "@playwright/test";
 import {
   getAssessmentOutcome,
   shuffledQuestionIds,
+  rankAssessmentTotals,
   type Answer,
   type Answers,
 } from "../src/config/assessment";
 
 const sample: Answer[] = [
-  4, 4, 4, 3, 3, 2, 2, 3, 2, 2, 3, 3, 4, 3, 3, 2, 2, 3, 3, 2,
+  4, 4, 4, 3, 3, 2, 2, 3, 2, 2, 3, 3, 4, 3, 3, 2, 2, 3, 3, 2, 1, 1, 1, 1, 1,
 ];
 const toAnswers = (responses: number[]) =>
   Object.fromEntries(
     responses.map((value, index) => [index + 1, value]),
   ) as Answers;
 
-test("이미지의 5문항씩 네 분류를 합산하고 2점 이내의 둘째 유형을 고른다", () => {
+test("5문항씩 다섯 분류를 합산하고 2점 이내의 둘째 유형을 고른다", () => {
   const result = getAssessmentOutcome(toAnswers(sample));
   expect(result.status).toBe("complete");
   if (result.status !== "complete")
@@ -24,15 +25,16 @@ test("이미지의 5문항씩 네 분류를 합산하고 2점 이내의 둘째 �
     { type: "self-critical", total: 16, max: 20, rank: 2 },
     { type: "balanced", total: 12, max: 20, rank: 3 },
     { type: "controlling", total: 11, max: 20, rank: 4 },
+    { type: "sufficient", total: 5, max: 20, rank: 5 },
   ]);
   expect(result.primary.map((s) => s.type)).toEqual(["avoidant"]);
   expect(result.secondary.map((s) => s.type)).toEqual(["self-critical"]);
 });
 
-test("섞인 순서로 입력해도 문항 ID별 합계가 같고 20문항은 중복되지 않는다", () => {
+test("섞인 순서로 입력해도 문항 ID별 합계가 같고 25문항은 중복되지 않는다", () => {
   const order = shuffledQuestionIds();
   expect([...order].sort((a, b) => a - b)).toEqual(
-    Array.from({ length: 20 }, (_, i) => i + 1),
+    Array.from({ length: 25 }, (_, i) => i + 1),
   );
   const shuffled = Object.fromEntries(
     order.map((id) => [id, sample[id - 1]]),
@@ -48,10 +50,10 @@ test("빈 응답·누락·잘못된 척도 값에는 유형이나 부분 점수�
     answered: 0,
   });
   for (const value of [undefined, 0, 5, 2.5, Number.NaN, "3", null]) {
-    const responses = { ...toAnswers(sample), 20: value, 21: 4 } as Answers;
+    const responses = { ...toAnswers(sample), 25: value, 26: 4 } as Answers;
     expect(getAssessmentOutcome(responses)).toEqual({
       status: "incomplete",
-      answered: 19,
+      answered: 24,
     });
   }
 });
@@ -83,12 +85,12 @@ test("최고점 동점은 공동 1위로 표시하고 더 낮은 순위를 둘�
 });
 
 for (const answer of [1, 4])
-  test(`모두 ${answer}점이면 네 유형이 모두 ${answer * 5}점의 공동 결과다`, () => {
-    const result = getAssessmentOutcome(toAnswers(Array(20).fill(answer)));
+  test(`모두 ${answer}점이면 다섯 유형이 모두 ${answer * 5}점의 공동 결과다`, () => {
+    const result = getAssessmentOutcome(toAnswers(Array(25).fill(answer)));
     expect(result.status).toBe("complete");
     if (result.status !== "complete")
       throw new Error("완료된 응답이 필요합니다.");
-    expect(result.primary).toHaveLength(4);
+    expect(result.primary).toHaveLength(5);
     expect(
       result.primary.every((s) => s.total === answer * 5 && s.rank === 1),
     ).toBe(true);
@@ -96,10 +98,20 @@ for (const answer of [1, 4])
   });
 
 test("둘째 유형은 절대 점수가 아닌 첫째와의 차이로 표시한다", () => {
-  const responses = Array(20).fill(1);
+  const responses = Array(25).fill(1);
   responses[0] = 3; // 7 / 5 / 5 / 5.
   const result = getAssessmentOutcome(toAnswers(responses));
   expect(
     result.status === "complete" && result.secondary.map((s) => s.total),
-  ).toEqual([5, 5, 5]);
+  ).toEqual([5, 5, 5, 5]);
+});
+
+test("충분형 단독 1위와 기존 20문항 저장 결과를 구분한다", () => {
+  const result = getAssessmentOutcome(toAnswers([...Array(20).fill(1), 4, 4, 4, 4, 4]));
+  expect(result.status === "complete" && result.primary).toEqual([
+    { type: "sufficient", total: 20, max: 20, rank: 1 },
+  ]);
+  const legacy = rankAssessmentTotals(type => type === "sufficient" ? undefined : 10);
+  expect(legacy.answered).toBe(20);
+  expect(legacy.scores).toHaveLength(4);
 });

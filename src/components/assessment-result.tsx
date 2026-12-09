@@ -24,7 +24,7 @@ export function AssessmentResult({
     <div className="assessment-result">
       <section aria-labelledby="result-heading">
         <div className="result-intro">
-          <span className="eyebrow">20개의 질문으로 만난 나의 마음</span>
+          <span className="eyebrow">{outcome.answered}개의 질문으로 만난 나의 마음</span>
           <h2 id="result-heading" tabIndex={-1}>
             {tied
               ? "여러 유형이 함께 나타났어요."
@@ -61,18 +61,22 @@ export function AssessmentResult({
                     <strong>{score.total}</strong> / {score.max}점
                   </span>
                 </div>
-                <p className="result-quote">“{profile.quote}”</p>
-                <p className="result-description">{profile.description}</p>
-                <div className="result-traits">
-                  <div>
-                    <h4>내 안의 강점</h4>
-                    <p>{profile.strength}</p>
-                  </div>
-                  <div>
-                    <h4>마음이 힘들어질 때</h4>
-                    <p>{profile.difficulty}</p>
-                  </div>
-                </div>
+                {profile.description && (
+                  <>
+                    <p className="result-quote">“{profile.quote}”</p>
+                    <p className="result-description">{profile.description}</p>
+                    <div className="result-traits">
+                      <div>
+                        <h4>내 안의 강점</h4>
+                        <p>{profile.strength}</p>
+                      </div>
+                      <div>
+                        <h4>마음이 힘들어질 때</h4>
+                        <p>{profile.difficulty}</p>
+                      </div>
+                    </div>
+                  </>
+                )}
                 <div className="button-row">
                   <Link
                     href={`/types/${profile.slug}`}
@@ -81,14 +85,14 @@ export function AssessmentResult({
                   >
                     이 유형 더 알아보기 <ArrowRight size={16} />
                   </Link>
-                  <Link
+                  {profile.action && <Link
                     href={`/practice?type=${profile.slug}`}
                     prefetch={false}
                     className="button primary"
                   >
                     <Leaf size={16} />
                     나에게 맞는 마음 연습
-                  </Link>
+                  </Link>}
                   <button
                     type="button"
                     className="button small result-save"
@@ -162,7 +166,7 @@ export function AssessmentResult({
         className="panel result-score-panel"
         aria-labelledby="scores-heading"
       >
-        <h2 id="scores-heading">네 가지 마음의 점수</h2>
+        <h2 id="scores-heading">{outcome.scores.length === 5 ? "다섯 가지 마음의 점수" : "저장한 유형별 점수"}</h2>
         <p className="panel-description">
           각 유형은 5문항의 합계로, 5~20점 사이예요.
         </p>
@@ -205,7 +209,7 @@ export function AssessmentResult({
           <summary>점수는 어떻게 계산하나요?</summary>
           <p>
             자료의 원래 문항 번호를 기준으로 1~5번은 회피형, 6~10번은 감독형,
-            11~15번은 자책형, 16~20번은 안정형으로 합산해요. 질문이 섞여도
+            11~15번은 자책형, 16~20번은 안정형{outcome.scores.length === 5 ? ", 21~25번은 충분형" : ""}으로 합산해요. 질문이 섞여도
             분류는 그대로예요.
           </p>
           <p>
@@ -222,7 +226,8 @@ export function AssessmentResult({
         </details>
       </section>
       <p className="source-note">
-        {assessmentConfig.source}
+        1~20번 출처: {assessmentConfig.source}
+        {outcome.scores.length === 5 && " 21~25번은 프로젝트에서 추가한 충분형 문항입니다."}
         <br />
         질문 자료의 합산 방식에 따른 자기이해용 결과예요. 전문적인 심리 진단을
         대신하지 않으며, 상황에 따라 나의 모습은 달라질 수 있어요.

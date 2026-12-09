@@ -23,12 +23,12 @@ const daySchema = z.object({
 });
 const typeTotal = z.number().int().min(5).max(20);
 const resultTotalsSchema = z.object({
-  avoidant: typeTotal, controlling: typeTotal, "self-critical": typeTotal, balanced: typeTotal,
+  avoidant: typeTotal, controlling: typeTotal, "self-critical": typeTotal, balanced: typeTotal, sufficient: typeTotal.optional(),
 });
 export const dataSchema = z.object({
   version: z.literal(1),
   // Optional on older saved records and backups: existing data remains readable.
-  selectedProfile: z.enum(["avoidant", "controlling", "self-critical", "balanced"]).nullable().default(null),
+  selectedProfile: z.enum(["avoidant", "controlling", "self-critical", "balanced", "sufficient"]).nullable().default(null),
   savedResultTotals: resultTotalsSchema.optional(),
   profileFromAssessment: z.boolean().optional(),
   values: z

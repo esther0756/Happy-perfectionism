@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { profiles } from "@/lib/content";
 import { TypeSymbol } from "@/components/illustrations";
+import { SaveProfileButton } from "@/components/save-profile-button";
 import { AvoidantDetail } from "@/components/avoidant-detail";
 import { ExpandedProfileDetail } from "@/components/expanded-profile-detail";
 
@@ -30,7 +31,7 @@ export default async function ProfilePage({
   return (
     <div className="narrow-page">
       <Link href="/types" className="back-link">
-        <ArrowLeft size={14} />네 가지 유형으로 돌아가기
+        <ArrowLeft size={14} />다섯 가지 유형으로 돌아가기
       </Link>
       <section className={`profile-hero ${p.color}`}>
         <TypeSymbol symbol={p.symbol} />
@@ -39,11 +40,13 @@ export default async function ProfilePage({
             유형 알아보기 · 나를 이해하는 하나의 관점
           </span>
           <h1>{p.name} 완벽주의</h1>
-          <p>“{p.quote}”</p>
+          {p.quote && <p>“{p.quote}”</p>}
         </div>
       </section>
       {p.slug === "avoidant" ? (
         <AvoidantDetail />
+      ) : p.slug === "sufficient" ? (
+        <SaveProfileButton slug={p.slug} />
       ) : (
         <ExpandedProfileDetail slug={p.slug} />
       )}

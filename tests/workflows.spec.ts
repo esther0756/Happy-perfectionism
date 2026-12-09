@@ -30,7 +30,7 @@ test("섞인 문항의 정확한 결과, 2점 이내 둘째 유형, 응답 수�
   test.setTimeout(60000);
   // Source IDs 1–5: 18, 6–10: 11, 11–15: 16, 16–20: 12.
   const responses: Answer[] = [
-    4, 4, 4, 3, 3, 2, 2, 3, 2, 2, 3, 3, 4, 3, 3, 2, 2, 3, 3, 2,
+    4, 4, 4, 3, 3, 2, 2, 3, 2, 2, 3, 3, 4, 3, 3, 2, 2, 3, 3, 2, 1, 1, 1, 1, 1,
   ];
   const answerCurrent = async () => {
     const text = await page.locator("#question-text").innerText();
@@ -79,15 +79,15 @@ test("섞인 문항의 정확한 결과, 2점 이내 둘째 유형, 응답 수�
     page.getByRole("radio", { name: "1점, 매우 그렇지 않다", exact: true }),
   ).toBeChecked();
   await answerCurrent();
-  for (let index = 1; index < 20; index++) {
+  for (let index = 1; index < questions.length; index++) {
     shown.push(await answerCurrent());
 
   }
-  expect(new Set(shown).size).toBe(20);
+  expect(new Set(shown).size).toBe(25);
   expect(shown).not.toEqual(questions.map((q) => q.text));
   await expect(page.getByRole("progressbar")).toHaveAttribute(
     "aria-valuenow",
-    "20",
+    "25",
   );
   await page.getByRole("button", { name: "응답 마치고 확인하기" }).click();
   await expect(page.locator(".result-primary h3")).toHaveText(
@@ -144,7 +144,7 @@ test("섞인 문항의 정확한 결과, 2점 이내 둘째 유형, 응답 수�
   // Change source question 1 from 4 to 2; the previous winner now ties at 16.
   responses[0] = 2;
   await page.getByRole("button", { name: "응답 수정하기" }).click();
-  for (let index = 0; index < 20; index++) {
+  for (let index = 0; index < questions.length; index++) {
     expect(await answerCurrent()).toBe(shown[index]);
 
   }
@@ -382,6 +382,7 @@ test("모바일 메뉴를 닫아도 휴식 알림이 나타나고 키보드로 �
   await page.setViewportSize({ width: 390, height: 844 });
   await page.clock.install();
   await page.goto("/intro/");
+  await page.getByRole("link", { name: "시작하기", exact: true }).click();
   await page.getByRole("button", { name: "메뉴 열기" }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "메뉴 열기" })).toBeFocused();
@@ -540,18 +541,18 @@ test("자동 이동은 한 문항씩 진행하고 이전 이동·다시 시작 �
   await page.getByRole("button", { name: "질문 시작하기" }).click();
   await page.clock.install();
   const first = await page.locator("#question-text").innerText();
-  await page.getByRole("radio", { name: "2점", exact: true }).click();
+  await page.getByRole("radio", { name: "2점, 그렇지 않다", exact: true }).click();
   await page.clock.runFor(350);
   await expect(page.locator(".question-number")).toContainText("질문 02");
-  await page.getByRole("radio", { name: "3점", exact: true }).click();
+  await page.getByRole("radio", { name: "3점, 그렇다", exact: true }).click();
   await page.getByRole("button", { name: "이전 질문" }).click();
   await page.clock.runFor(500);
   await expect(page.locator("#question-text")).toHaveText(first);
-  await expect(page.getByRole("radio", { name: "2점", exact: true })).toBeChecked();
-  await page.getByRole("radio", { name: "2점", exact: true }).click();
+  await expect(page.getByRole("radio", { name: "2점, 그렇지 않다", exact: true })).toBeChecked();
+  await page.getByRole("radio", { name: "2점, 그렇지 않다", exact: true }).click();
   await page.clock.runFor(350);
   await expect(page.locator(".question-number")).toContainText("질문 02");
-  await page.getByRole("radio", { name: "3점", exact: true }).click();
+  await page.getByRole("radio", { name: "3점, 그렇다", exact: true }).click();
   await page.getByRole("button", { name: "처음부터 다시", exact: true }).click();
   await page.getByRole("button", { name: "새로 시작하기", exact: true }).click();
   await page.clock.runFor(500);

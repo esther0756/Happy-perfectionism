@@ -43,4 +43,5 @@ export const journalExercises = {
   controlling: controllingDetail.exercises,
   "self-critical": selfCriticalDetail.exercises,
   balanced: balancedDetail.exercises,
+  sufficient: [],
 } as const;

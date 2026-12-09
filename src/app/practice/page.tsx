@@ -9,14 +9,16 @@ import { useApp } from "@/lib/state";
 import { PageIntro, StorageNotice } from "@/components/ui";
 import { GrowingIllustration, TypeSymbol } from "@/components/illustrations";
 
+const practiceProfiles = profiles.filter(profile => profile.action);
+
 function PracticeContent() {
   const search = useSearchParams();
   const requested = search.get("type");
   const [selected, setSelected] = useState(
-    profiles.find((p) => p.slug === requested)?.slug ?? "avoidant",
+    practiceProfiles.find((p) => p.slug === requested)?.slug ?? "avoidant",
   );
   const { data, update, ready } = useApp();
-  const profile = profiles.find((p) => p.slug === selected)!;
+  const profile = practiceProfiles.find((p) => p.slug === selected)!;
   const setNote = (key: string, value: string) =>
     update((d) => ({
       ...d,
@@ -40,7 +42,7 @@ function PracticeContent() {
         </div>
       </div>
       <div className="practice-selector" aria-label="실천 유형 선택">
-        {profiles.map((p) => (
+        {practiceProfiles.map((p) => (
           <button
             key={p.slug}
             className="chip"

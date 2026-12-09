@@ -76,6 +76,14 @@ export const profiles = [
       "어제보다 조금 편해진 일, 새로 배운 점, 도움을 주고받은 순간 중 하나를 적어보세요.",
     reframe: "성장에는 도전하는 날도, 쉬어가는 날도 필요해요.",
   },
+  {
+    slug: "sufficient",
+    name: "충분형",
+    color: "sage",
+    symbol: "leaf",
+    subtitle: "", quote: "", description: "", strength: "", difficulty: "",
+    question: "", action: "", actionDetail: "", reframe: "",
+  },
 ] as const;
 
 export type ProfileSlug = (typeof profiles)[number]["slug"];

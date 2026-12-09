@@ -23,6 +23,8 @@ import { useApp } from "@/lib/state";
 import { AssessmentResult } from "@/components/assessment-result";
 import { Modal, PageIntro } from "@/components/ui";
 
+const answerLabels = { 1: "매우 그렇지 않다", 2: "그렇지 않다", 3: "그렇다", 4: "매우 그렇다" } as const;
+
 export default function TestPage() {
   const { quiz, setQuiz, data } = useApp();
   const [confirmRestart, setConfirmRestart] = useState(false);
@@ -119,7 +121,7 @@ export default function TestPage() {
             <div className="test-facts">
               <span>
                 <Check size={17} />
-                20문항 · 1~4점 중 선택
+                {questions.length}문항 · 1~4점 중 선택
               </span>
               <span>
                 <Clock3 size={17} />
@@ -142,7 +144,7 @@ export default function TestPage() {
             </button>
           </section>
           <p className="source-note">
-            출처: {assessmentConfig.source}
+            1~20번 출처: {assessmentConfig.source} 21~25번은 프로젝트에서 추가한 충분형 문항입니다.
             <br />
             전문적인 심리 진단은 아니지만, 나를 돌아보는 데 도움이 될 수 있어요.
           </p>
@@ -183,7 +185,7 @@ export default function TestPage() {
           <>
             <div className="quiz-top">
               <span>
-                <strong>{answered}</strong> / 20개 응답
+                <strong>{answered}</strong> / {questions.length}개 응답
               </span>
               <span>나의 속도로, 천천히</span>
             </div>
@@ -192,18 +194,18 @@ export default function TestPage() {
               role="progressbar"
               aria-label="검사 응답 진행률"
               aria-valuemin={0}
-              aria-valuemax={20}
+              aria-valuemax={questions.length}
               aria-valuenow={answered}
             >
               <div
                 className="progress-fill"
-                style={{ width: `${(answered / 20) * 100}%` }}
+                style={{ width: `${(answered / questions.length) * 100}%` }}
               />
             </div>
             <section className="panel question-panel">
               <div className="question-number">
                 질문 {String(quiz.index + 1).padStart(2, "0")}{" "}
-                <span className="fine-print">/ 20</span>
+                <span className="fine-print">/ {questions.length}</span>
               </div>
               <h2
                 className="question-title"
@@ -232,15 +234,11 @@ export default function TestPage() {
                       onClick={() => {
                         if (quiz.answers[question.id] === value) chooseAnswer(question.id, value);
                       }}
-                      aria-label={`${value}점${value === 1 ? ", 매우 그렇지 않다" : value === 4 ? ", 매우 그렇다" : ""}`}
+                      aria-label={`${value}점, ${answerLabels[value]}`}
                     />
                     <span className="answer-number">{value}</span>
                     <small>
-                      {value === 1
-                        ? "매우 그렇지 않다"
-                        : value === 4
-                          ? "매우 그렇다"
-                          : `${value}점`}
+                      {answerLabels[value]}
                     </small>
                   </label>
                 ))}
@@ -260,7 +258,7 @@ export default function TestPage() {
                   <ArrowLeft size={16} />
                   이전 질문
                 </button>
-                {quiz.index < 19 ? (
+                {quiz.index < questions.length - 1 ? (
                   <button
                     className="button primary"
                     disabled={!quiz.answers[question.id]}
@@ -271,7 +269,7 @@ export default function TestPage() {
                 ) : (
                   <button
                     className="button primary"
-                    disabled={answered !== 20}
+                    disabled={answered !== questions.length}
                     onClick={finish}
                   >
                     응답 마치고 확인하기 <Check size={16} />

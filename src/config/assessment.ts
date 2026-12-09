@@ -8,7 +8,7 @@ import type { ProfileSlug } from "@/lib/content";
  * 자동 합산의 활성화가 검사의 임상적 타당성 검증을 의미하지는 않는다.
  */
 export const assessmentConfig = {
-  version: "source-image-sum-1",
+  version: "five-type-sum-2",
   source:
     "윤닥(2022), 『오늘도 시작하지 못하는 당신을 위해』, 한빛비즈.",
   groups: {
@@ -16,6 +16,7 @@ export const assessmentConfig = {
     controlling: [6, 7, 8, 9, 10],
     "self-critical": [11, 12, 13, 14, 15],
     balanced: [16, 17, 18, 19, 20],
+    sufficient: [21, 22, 23, 24, 25],
   } satisfies Record<ProfileSlug, readonly number[]>,
   answerValues: [1, 2, 3, 4],
   secondaryMaxGap: 2,
@@ -69,6 +70,11 @@ export const questions = [
   { id: 18, text: "나의 기준은 내가 정하고 판단한다." },
   { id: 19, text: "나는 실패를 통해 배우고 성장한다." },
   { id: 20, text: "결과보다는 과정의 성취감을 중요시한다." },
+  { id: 21, text: "나는 과제를 시작할 때, 그 과제에서 요구하는 수준을 내 목표로 삼는 편이다." },
+  { id: 22, text: "나는 시간이 더 남아 있어도, 처음 하려던 일을 다 했다면 그쯤에서 마무리한다." },
+  { id: 23, text: "나는 무조건 높은 완성도를 목표로 삼기보다, 일의 목적에 맞춰 어느 정도까지 하면 충분할지 정하는 편이다." },
+  { id: 24, text: "나는 끝낸 일에서 작은 아쉬움을 발견해도, 그 일의 목적을 이루는 데 지장이 없었다면 크게 신경 쓰지 않는 편이다." },
+  { id: 25, text: "나는 다른 팀이 우리보다 더 많은 것을 준비했더라도, 우리 팀이 보여 주려던 내용을 충분히 담았다면 결과에 만족한다." },
 ] as const;
 
 export type Answer = (typeof assessmentConfig.answerValues)[number];
@@ -102,15 +108,15 @@ export function getAssessmentOutcome(answers: Answers): AssessmentOutcome {
   );
 }
 
-export function rankAssessmentTotals(totalFor: (type: ProfileSlug) => number): CompletedAssessment {
+export function rankAssessmentTotals(totalFor: (type: ProfileSlug) => number | undefined): CompletedAssessment {
   // Display order never participates in scoring; each answer belongs to its source ID.
   const types = Object.keys(assessmentConfig.groups) as ProfileSlug[];
   const totals = types
-    .map((type) => ({
-      type,
-      total: totalFor(type),
-      max: assessmentConfig.groups[type].length * 4,
-    }))
+    .flatMap((type) => {
+      const total = totalFor(type);
+      // A result saved before the fifth group was introduced has no score for it.
+      return total === undefined ? [] : [{ type, total, max: assessmentConfig.groups[type].length * 4 }];
+    })
     .sort((a, b) => b.total - a.total);
   const scores = totals.map((score) => ({
     ...score,
@@ -128,7 +134,7 @@ export function rankAssessmentTotals(totalFor: (type: ProfileSlug) => number): C
       : [];
   return {
     status: "complete",
-    answered: questions.length,
+    answered: scores.reduce((count, score) => count + assessmentConfig.groups[score.type].length, 0),
     scores,
     primary,
     secondary,

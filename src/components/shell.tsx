@@ -23,7 +23,7 @@ import { RestTimer } from "./rest-timer";
 import { ScrollToTopLink } from "./scroll-to-top-link";
 import { SaveStatus } from "./ui";
 
-const typesPage = { href: "/types", label: "네 가지 완벽주의" };
+const typesPage = { href: "/types", label: "다섯 가지 완벽주의" };
 
 const navigation = [
   { href: "/", label: "나의 작은 출발", icon: Home },

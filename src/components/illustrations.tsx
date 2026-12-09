@@ -166,6 +166,12 @@ export function TypeSymbol({
       fill="none"
       aria-hidden="true"
     >
+      {symbol === "leaf" && (
+        <g stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+          <path d="M18 52C7 29 31 19 57 12c0 29-9 48-33 44" fill="currentColor" opacity=".65" />
+          <path d="M15 61 46 29" />
+        </g>
+      )}
       {symbol === "seed" && (
         <>
           <path d="M36 61V33" stroke="currentColor" strokeWidth="2.5" />

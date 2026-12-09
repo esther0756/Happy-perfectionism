@@ -69,7 +69,7 @@ function JournalContent() {
     if (!ready || !practiceSlug || pendingPractice.current === practiceSlug)
       return;
     const p = profiles.find((p) => p.slug === practiceSlug);
-    if (p) {
+    if (p?.action) {
       pendingPractice.current = practiceSlug;
       setTaskForm({ ...blankTask(), title: p.action, minutes: 5 }); // eslint-disable-line react-hooks/set-state-in-effect
     }
