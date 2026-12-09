@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandMark } from "./illustrations";
-import { RestTimer } from "./rest-timer";
+import { RestTimerProvider } from "./rest-timer";
 import { SaveStatus } from "./ui";
 
 const introPage = { href: "/intro", label: "사이트 소개 및 이용 안내", id: "intro-submenu" };
@@ -207,7 +207,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
         <div className="sidebar-bottom">
-          <RestTimer />
           <div className="sidebar-note">
             <span className="little-line" />
             <a className="text-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfuJ-5Njjrdm5OVXsylzIyGY-0bqUSCz6dRzRBwbQxLQX5T-w/viewform"
@@ -255,7 +254,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
         <main id="main" className={isEntrance ? undefined : "main-content"} tabIndex={-1}>
-          {children}
+          <RestTimerProvider>{children}</RestTimerProvider>
         </main>
         <footer className="footer" hidden={isEntrance}>
           <span>행복한 완벽주의</span>

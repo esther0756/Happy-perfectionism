@@ -1,12 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Coffee, Pause, Play, X, Timer } from "lucide-react";
 import { Modal } from "./ui";
 import { useApp } from "@/lib/state";
 
-export function RestTimer() {
+const RestTimerContext = createContext<(() => void) | null>(null);
+
+export function RestTimerButton() {
+  const open = useContext(RestTimerContext);
+  if (!open) throw new Error("RestTimerButton requires RestTimerProvider");
+  return (
+    <button type="button" className="button secondary small" onClick={open}>
+      <Timer size={16} aria-hidden="true" /> 휴식 알림
+    </button>
+  );
+}
+
+export function RestTimerProvider({ children }: { children: ReactNode }) {
   const { ready } = useApp();
   const [mode, setMode] = useState<"setup" | "rest" | null>(null);
   const [duration, setDuration] = useState(25);
@@ -33,18 +45,8 @@ export function RestTimer() {
     };
   }, [deadline]);
   return (
-    <>
-      <button className="rest-trigger" onClick={() => setMode("setup")}>
-        <span className="rest-trigger-icon">
-          <Coffee size={22} />
-        </span>
-        <span>
-          <strong>쉼도 계획의 일부예요</strong>
-          <small>
-            나를 위한 휴식 알림 <span aria-hidden="true">↗</span>
-          </small>
-        </span>
-      </button>
+    <RestTimerContext.Provider value={() => setMode("setup")}>
+      {children}
       {ready &&
         createPortal(
           <>
@@ -148,6 +150,6 @@ export function RestTimer() {
           </>,
           document.body,
         )}
-    </>
+    </RestTimerContext.Provider>
   );
 }

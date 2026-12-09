@@ -257,33 +257,7 @@ p {
   margin-top: auto;
   padding-top: 70px;
 }
-.rest-trigger {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  padding: 16px 12px;
-  border: 1px solid #dfdfd0;
-  background: #f8f7ee;
-  border-radius: 9px;
-}
-.rest-trigger-icon {
-  color: #a87d50;
-}
-.rest-trigger strong {
-  font-size: 11px;
-  font-weight: 550;
-}
-.rest-trigger small {
-  display: block;
-  margin-top: 5px;
-  font-size: 10px;
-  color: #626d57;
-}
-.rest-trigger small span {
-  margin-left: 12px;
-}
+.schedule-rest-controls { display: flex; justify-content: flex-end; margin-top: 12px; }
 .sidebar-note {
   padding: 28px 10px 23px;
   color: #626d57;

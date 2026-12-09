@@ -328,7 +328,7 @@ test("유형별 맞춤 연습에서 기록장으로 활동 전달", async ({ pag
 test("집중 시간 뒤 휴식 팝업과 즉시 쉬기", async ({ page }) => {
   await page.clock.install();
   await page.goto("/journal/");
-  await page.getByRole("button", { name: /쉼도 계획의 일부예요/ }).click();
+  await page.getByRole("button", { name: "휴식 알림", exact: true }).click();
   await page.getByRole("button", { name: "휴식 알림 시작" }).click();
   await expect(page.getByText("25:00")).toBeVisible();
   await page.clock.fastForward(25 * 60 * 1000);
@@ -336,7 +336,7 @@ test("집중 시간 뒤 휴식 팝업과 즉시 쉬기", async ({ page }) => {
     page.getByRole("dialog", { name: "잠시 쉬어갈 시간이에요." }),
   ).toBeVisible();
   await page.getByRole("button", { name: "좋아요, 잠깐 쉴게요" }).click();
-  await page.getByRole("button", { name: /쉼도 계획의 일부예요/ }).click();
+  await page.getByRole("button", { name: "휴식 알림", exact: true }).click();
   await page.getByRole("button", { name: "휴식 알림 시작" }).click();
   await page.getByRole("button", { name: "지금 쉬어가기" }).click();
   await expect(
@@ -385,19 +385,17 @@ test("모바일 메뉴를 닫아도 휴식 알림이 나타나고 키보드로 �
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.clock.install();
-  await page.goto("/intro/");
-  await page.getByRole("link", { name: "시작하기", exact: true }).click();
+  await page.goto("/test/");
   await page.getByRole("button", { name: "메뉴 열기" }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "메뉴 열기" })).toBeFocused();
   await page.getByRole("button", { name: "메뉴 열기" }).click();
-  await page.getByRole("button", { name: /쉼도 계획의 일부예요/ }).click();
+  await page.getByRole("link", { name: "기록하며 실천하기", exact: true }).click();
+  await page.getByRole("button", { name: "휴식 알림", exact: true }).click();
   await page.getByRole("button", { name: "휴식 알림 시작" }).click();
-  await page.locator(".mobile-menu-close").click();
   await expect(page.getByText("25:00")).toBeVisible();
   await page.getByRole("button", { name: "메뉴 열기" }).click();
-  await page.getByRole("link", { name: "나의 작은 출발", exact: true }).click();
-  await page.getByRole("link", { name: "입장하기", exact: true }).click();
+  await page.getByRole("link", { name: "나를 알아가는 시간", exact: true }).click();
   await expect(page.getByText("25:00")).toBeVisible();
   await page.clock.fastForward(25 * 60 * 1000);
   await expect(

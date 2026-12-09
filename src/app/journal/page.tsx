@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useApp, emptyDay, localDate, type Day, type Task } from "@/lib/state";
 import { profiles } from "@/lib/content";
+import { RestTimerButton } from "@/components/rest-timer";
 import { EnergyMeter } from "@/components/energy-battery";
 import { journalExercises } from "@/lib/expanded-profiles";
 import { Modal, PageIntro, StorageNotice } from "@/components/ui";
@@ -190,9 +191,7 @@ function JournalContent() {
         <Coffee size={16} />
         일과 일 사이에 5~10분의 여유
       </div>
-      <p className="fine-print mt-3">
-        메뉴의 ‘쉼도 계획의 일부예요’에서 휴식 알림을 켤 수 있어요.
-      </p>
+      <div className="schedule-rest-controls"><RestTimerButton /></div>
     </section>
   );
   const energyCard = (
