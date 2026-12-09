@@ -193,6 +193,50 @@ p {
 .nav-link svg {
   flex-shrink: 0;
 }
+.test-nav-row {
+  display: flex;
+  align-items: stretch;
+}
+.test-nav-row .nav-link {
+  flex: 1;
+  padding-right: 0;
+}
+.test-nav-row.within-types .nav-link {
+  color: var(--green);
+  font-weight: 650;
+}
+.test-nav-toggle {
+  width: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  color: var(--green);
+}
+.test-nav-toggle:hover {
+  background: #e9ece1;
+}
+.test-nav-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.test-submenu {
+  position: relative;
+  margin: 3px 0 0 25px;
+  padding-left: 10px;
+}
+.test-submenu::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 0;
+  height: 50%;
+  width: 10px;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.test-submenu .nav-link {
+  font-size: 0.75rem;
+}
 .journal-link {
   margin-top: 16px;
   border-top: 1px solid var(--line);

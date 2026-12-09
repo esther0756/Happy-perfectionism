@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   ArrowUpRight,
   BookOpen,
+  ChevronDown,
   ChevronRight,
   Heart,
   Home,
@@ -22,14 +23,48 @@ import { RestTimer } from "./rest-timer";
 import { ScrollToTopLink } from "./scroll-to-top-link";
 import { SaveStatus } from "./ui";
 
+const typesPage = { href: "/types", label: "네 가지 완벽주의" };
+
 const navigation = [
   { href: "/", label: "나의 작은 출발", icon: Home },
   { href: "/test", label: "나의 완벽주의 테스트", icon: LayoutGrid },
-  { href: "/types", label: "네 가지 완벽주의", icon: BookOpen },
   { href: "/practice", label: "안정형으로 한 걸음", icon: Sprout },
   { href: "/about-me", label: "나를 알아가는 시간", icon: Heart },
   { href: "/journal", label: "기록하며 실천하기", icon: NotebookPen },
 ];
+
+function TestNavigation({ children, onTypesPage, onTestPage, closeMenu }: {
+  children: React.ReactNode;
+  onTypesPage: boolean;
+  onTestPage: boolean;
+  closeMenu: () => void;
+}) {
+  const [expanded, setExpanded] = useState(onTypesPage || onTestPage);
+  return (
+    <div className="test-navigation">
+      <div className={onTypesPage ? "test-nav-row within-types" : "test-nav-row"}>
+        {children}
+        <button
+          type="button"
+          className="test-nav-toggle"
+          aria-expanded={expanded}
+          aria-controls="types-submenu"
+          aria-label={`완벽주의 테스트 하위 메뉴 ${expanded ? "접기" : "펼치기"}`}
+          onClick={() => setExpanded(!expanded)}
+        >
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
+      </div>
+      <div id="types-submenu" className="test-submenu" hidden={!expanded}>
+        <Link href={typesPage.href} className={`nav-link ${onTypesPage ? "active" : ""}`}
+          aria-current={onTypesPage ? "page" : undefined} onClick={closeMenu}>
+          <BookOpen size={16} strokeWidth={1.7} />
+          <span>{typesPage.label}</span>
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -94,7 +129,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
       first.focus();
     }
   };
-  const active = navigation.find((item) =>
+  const onTypesPage = pathname.startsWith(typesPage.href);
+  const active = onTypesPage ? typesPage : navigation.find((item) =>
     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href),
   );
   const breadcrumb =
@@ -146,7 +182,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           {navigation.map(({ href, label, icon: Icon }) => {
             const selected =
               href === "/" ? pathname === "/" : pathname.startsWith(href);
-            return (
+            const link = (
               <Link
                 key={href}
                 href={href}
@@ -159,6 +195,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 {href === "/journal" && <span className="nav-dot" />}
               </Link>
             );
+            return href === "/test" ? (
+              <TestNavigation key={`test-menu-${pathname}`} onTypesPage={onTypesPage} onTestPage={selected}
+                closeMenu={() => setMenuOpen(false)}>
+                {link}
+              </TestNavigation>
+            ) : link;
           })}
         </nav>
         <div className="sidebar-bottom">
