@@ -170,8 +170,11 @@ test("섞인 문항의 정확한 결과, 2점 이내 둘째 유형, 응답 수�
   const myType = page.getByRole("link", { name: "나의 유형 알아보기", exact: true });
   await myType.click();
   await expect(page).toHaveURL(/\/types\/self-critical\/$/);
-  await page.goto("/test/");
-  await page.reload();
+  await page.goto("/intro/");
+  await page.getByRole("link", { name: "시작하기", exact: true }).click();
+  await page.goto("/");
+  await page.getByRole("link", { name: "입장하기" }).click();
+  await expect(page).toHaveURL(/\/test\/$/);
   await expect(page.locator(".result-score-list")).toHaveText(scoresBeforeSave.replace(/\s+/g, " "), { useInnerText: true });
   await expect(page.locator(".result-primary h3")).toHaveText(["회피형 완벽주의", "자책형 완벽주의"]);
   await expect(page.getByRole("button", { name: "응답 수정하기" })).toHaveCount(0);
@@ -515,9 +518,10 @@ for (const viewport of [
     await expect(homeLink).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
+    await page.reload();
+    await entry.click();
+    await expect(page).toHaveURL(/\/test\/$/);
     if (viewport.width < 720) {
-      await entry.click();
-      await start.click();
       await page.getByRole("button", { name: "메뉴 열기" }).click();
       await page
         .getByRole("navigation", { name: "주요 메뉴" })

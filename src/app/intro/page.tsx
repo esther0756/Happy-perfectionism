@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight, Heart, Leaf, NotebookPen } from "lucide-react";
 import { WalkingTrail } from "@/components/illustrations";
 import { ScrollToTopLink } from "@/components/scroll-to-top-link";
+import { IntroStartLink } from "@/components/intro-navigation";
 import styles from "./intro.module.css";
 
 export const metadata: Metadata = {
@@ -117,12 +118,9 @@ export default function IntroPage() {
             </ScrollToTopLink>
           ))}
         </div>
-        <ScrollToTopLink
-          className={`button primary ${styles.start}`}
-          href="/test"
-        >
+        <IntroStartLink className={`button primary ${styles.start}`}>
           시작하기 <ArrowRight size={18} aria-hidden="true" />
-        </ScrollToTopLink>
+        </IntroStartLink>
       </section>
     </div>
   );
