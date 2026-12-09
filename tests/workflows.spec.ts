@@ -488,7 +488,7 @@ for (const viewport of [
     await expect(page.getByRole("contentinfo")).toHaveCount(0);
     await entry.click();
     await expect(page).toHaveURL(/\/intro\/$/);
-    await expect(page.getByRole("banner").getByText("프로젝트 소개 및 이용 안내", { exact: true }))
+    await expect(page.getByRole("banner").getByText("사이트 소개 및 이용 안내", { exact: true }))
       .toBeVisible();
     await expect(
       page.getByRole("heading", { name: "“잘하고 싶은 마음은 누구에게나 있다”" }),

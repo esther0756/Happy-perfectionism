@@ -21,7 +21,7 @@ import { BrandMark } from "./illustrations";
 import { RestTimer } from "./rest-timer";
 import { SaveStatus } from "./ui";
 
-const introPage = { href: "/intro", label: "프로젝트 소개 및 이용 안내", id: "intro-submenu" };
+const introPage = { href: "/intro", label: "사이트 소개 및 이용 안내", id: "intro-submenu" };
 const typesPage = { href: "/types", label: "다섯 가지 완벽주의", id: "types-submenu" };
 
 const navigation = [
@@ -59,7 +59,7 @@ function NavigationGroup({ children, page, label, childSelected, selected, close
       <div id={page.id} className="test-submenu" hidden={!expanded}>
         <Link href={page.href} className={`nav-link ${childSelected ? "active" : ""}`}
           aria-current={childSelected ? "page" : undefined} onClick={closeMenu}>
-          <BookOpen size={16} strokeWidth={1.7} />
+          {page === typesPage && <BookOpen size={16} strokeWidth={1.7} />}
           <span>{page.label}</span>
         </Link>
       </div>
@@ -139,7 +139,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       ? (
           <>
             <strong>나의 작은 출발</strong>{" - "}
-            <span>프로젝트 소개 및 이용 안내</span>
+            <span>{introPage.label}</span>
           </>
         )
       : (active?.label ?? "기록과 개인정보");

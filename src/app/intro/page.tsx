@@ -6,7 +6,7 @@ import { IntroStartLink } from "@/components/intro-navigation";
 import styles from "./intro.module.css";
 
 export const metadata: Metadata = {
-  title: "프로젝트 소개 및 이용 안내",
+  title: "사이트 소개 및 이용 안내",
 };
 
 const activities = [
