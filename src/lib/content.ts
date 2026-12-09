@@ -81,7 +81,11 @@ export const profiles = [
     name: "충분형",
     color: "sage",
     symbol: "leaf",
-    subtitle: "", quote: "", description: "", strength: "", difficulty: "",
+    subtitle: "목적에 맞는 기준을 세우는 마음",
+    quote: "필요한 만큼 잘 해내면 충분해.",
+    description: "충분형은 일의 목적에 맞춰 어디까지 하면 충분한지 판단하고, 그 목적을 이루었다면 만족하는 유형입니다.",
+    strength: "주어진 일에서 실제로 중요한 것이 무엇인지 파악하고, 그 목적을 달성하는 데 필요한 수준을 판단할 수 있습니다.",
+    difficulty: "특히 다른 사람과 함께하는 일에서는 자신이 충분하다고 판단한 기준과 상대방이 기대하는 기준이 다를 수도 있습니다.",
     question: "", action: "", actionDetail: "", reframe: "",
   },
 ] as const;

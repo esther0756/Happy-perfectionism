@@ -1,3 +1,4 @@
+import { SufficientDetail } from "./sufficient-detail";
 import { useState } from "react";
 import { useApp } from "@/lib/state";
 import Link from "next/link";
@@ -120,6 +121,12 @@ export function AssessmentResult({
           })}
         </div>
       </section>
+      {outcome.primary.some(score => score.type === "sufficient") && (
+        <details className="response-list">
+          <summary>충분형 자세히 읽기</summary>
+          <SufficientDetail />
+        </details>
+      )}
       {outcome.secondary.length > 0 && (
         <section
           className="result-secondary"

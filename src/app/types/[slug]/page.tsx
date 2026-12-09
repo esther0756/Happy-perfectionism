@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { profiles } from "@/lib/content";
 import { TypeSymbol } from "@/components/illustrations";
+import { SufficientDetail } from "@/components/sufficient-detail";
 import { SaveProfileButton } from "@/components/save-profile-button";
 import { AvoidantDetail } from "@/components/avoidant-detail";
 import { ExpandedProfileDetail } from "@/components/expanded-profile-detail";
@@ -46,7 +47,14 @@ export default async function ProfilePage({
       {p.slug === "avoidant" ? (
         <AvoidantDetail />
       ) : p.slug === "sufficient" ? (
-        <SaveProfileButton slug={p.slug} />
+        <>
+          <SufficientDetail />
+          <section className="panel detail-save">
+            <h2>나에게 맞는 연습을 기록에서 만나보세요.</h2>
+            <SaveProfileButton slug={p.slug} />
+            <Link href="/journal" className="text-link">일상 기록으로 이동 <ArrowRight size={16} /></Link>
+          </section>
+        </>
       ) : (
         <ExpandedProfileDetail slug={p.slug} />
       )}
