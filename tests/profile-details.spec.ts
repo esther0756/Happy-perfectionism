@@ -19,8 +19,9 @@ for (const example of cases) {
     await expect(page.getByLabel("기록용 완벽주의 유형 선택")).toHaveValue(example.slug);
     await expect(page.locator(".journal-exercise")).toHaveCount(3);
     await expect(page.locator(".journal-exercise").first()).toContainText(example.exercise);
-    await page.locator(".journal-exercise").first().getByRole("button", { name: "오늘 할 일에 담기" }).click();
-    await expect(page.getByLabel("어떤 일을 해볼까요?")).not.toHaveValue("");
+    await expect(page.getByRole("button", { name: "오늘 할 일에 담기" })).toHaveCount(0);
+    await page.getByRole("button", { name: "할 일 추가", exact: true }).click();
+    await page.getByLabel("어떤 일을 해볼까요?").fill("일기 한 줄 쓰기");
     await page.getByRole("button", { name: "오늘에 담기", exact: true }).click();
     await expect(page.locator(".task-row")).toHaveCount(1);
     await page.reload();

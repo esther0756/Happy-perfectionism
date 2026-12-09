@@ -231,14 +231,6 @@ function JournalContent() {
             {selectedExercises.map((exercise, index) => (
               <article className="journal-exercise" key={exercise.title}>
                 <h3>{index + 1}. {exercise.title}</h3>
-                <button
-                  className="button secondary small"
-                  type="button"
-                  disabled={day.tasks.length >= 100}
-                  onClick={() => setTaskForm({ ...blankTask(), title: exercise.action, minutes: 10 })}
-                >
-                  <Plus size={15} aria-hidden="true" /> 오늘 할 일에 담기
-                </button>
               </article>
             ))}
           </div>
