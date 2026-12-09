@@ -58,7 +58,7 @@ export function AvoidantDetail() {
         <span className="detail-index">02 · 내 안의 강점</span>
         <h2 id="avoidant-strengths"><Sprout size={20} aria-hidden="true" /> 이 성향이 가진 강점도 살펴보세요.</h2>
         <p>회피형 완벽주의의 어려움은 주로 행동을 시작하는 과정에서 나타납니다. 그러나 신중하게 준비하고 결과를 미리 고려하려는 태도는 상황에 따라 장점으로 작용할 수도 있습니다.</p>
-        <ul className="detail-bullet-list">
+        <ul className="detail-bullet-list detail-strengths">
           <li>일을 시작하기 전에 예상되는 문제를 발견하고 대비하는 데 도움이 될 수 있습니다.</li>
           <li>결과를 신중하게 검토하여 실수를 줄이는 데 도움이 될 수 있습니다.</li>
           <li>자신이 중요하게 생각하는 일에 충분한 시간과 노력을 투자하는 동기가 될 수 있습니다.</li>

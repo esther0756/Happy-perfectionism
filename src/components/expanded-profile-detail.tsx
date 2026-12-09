@@ -33,7 +33,7 @@ export function ExpandedProfileDetail({ slug }: { slug: ExpandedProfileSlug }) {
           <Sprout size={20} aria-hidden="true" /> 이 성향이 가진 강점도 살펴보세요.
         </h2>
         {detail.strengthIntro.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-        <ul className="detail-bullet-list">
+        <ul className="detail-bullet-list detail-strengths">
           {detail.strengths.map((strength) => <li key={strength}>{strength}</li>)}
         </ul>
         {detail.strengthAfter.map((paragraph, i) => <p key={i}>{paragraph}</p>)}

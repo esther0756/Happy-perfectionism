@@ -19,6 +19,7 @@ function PracticeContent() {
   );
   const { data, update, ready } = useApp();
   const profile = practiceProfiles.find((p) => p.slug === selected)!;
+  const sufficient = selected === "sufficient";
   const setNote = (key: string, value: string) =>
     update((d) => ({
       ...d,
@@ -59,7 +60,7 @@ function PracticeContent() {
             <span className="step-marker">1</span>내 마음부터 돌아보기
           </h2>
           <p className="panel-description">
-            불편했던 순간을 판단하지 않고 떠올려봐요.
+            {sufficient ? "충분한 때를 아는 것도 강점이에요. 익숙한 기준에서 멈추느라 해보고 싶던 일을 지나친 적이 있는지 떠올려봐요." : "불편했던 순간을 판단하지 않고 떠올려봐요."}
           </p>
           <div className="form-stack">
             <label className="field">
@@ -74,18 +75,18 @@ function PracticeContent() {
               />
             </label>
             <label className="field">
-              <span>그때 나에게 어떤 ‘완벽한 기준’을 요구했나요?</span>
+              <span>{sufficient ? "무엇을 보고 충분히 해냈다고 느꼈나요?" : "그때 나에게 어떤 ‘완벽한 기준’을 요구했나요?"}</span>
               <textarea
                 className="input"
                 disabled={!ready}
                 maxLength={3000}
-                placeholder="꼭 그래야만 한다고 생각했던 것이 있나요?"
+                placeholder={sufficient ? "그때 중요하게 여긴 목표나 조건을 적어보세요." : "꼭 그래야만 한다고 생각했던 것이 있나요?"}
                 value={data.practice[`${selected}:thought`] ?? ""}
                 onChange={(e) => setNote("thought", e.target.value)}
               />
             </label>
             <label className="field">
-              <span>조금 더 유연한 기준으로 바꿔본다면?</span>
+              <span>{sufficient ? "기회가 있다면 어떤 부분을 조금 더 해보고 싶나요?" : "조금 더 유연한 기준으로 바꿔본다면?"}</span>
               <textarea
                 className="input"
                 disabled={!ready}
