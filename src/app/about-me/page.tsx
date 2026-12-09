@@ -69,15 +69,14 @@ export default function AboutMePage() {
           </h2>
         </div>
         <p className="panel-description">
-          우리는 매일 같은 에너지로 살아가지 않습니다. 어떤 날은 활력이 넘치고, 어떤 날은 평소보다 쉽게 지치기도 합니다.
-        </p>
-        <p className="panel-description">
-          최근 2주간의 일상을 떠올려 보세요. <strong>가장 자주 느꼈던 나의 에너지 상태</strong>는 어디에 가까운가요?
+          우리는 항상 같은 에너지로 살아가지 않습니다.<br />
+          활력이 넘치는 때도 있고, 평소보다 쉽게 지치는 시기도 있습니다.<br />
+          최근 2주간의 일상을 떠올려 보세요.<br />
+          <strong>가장 자주 느꼈던 나의 에너지 상태</strong>는 어디에 가까운가요?<br />
+          에너지가 높다고 더 좋은 사람인 것도, 낮다고 부족한 사람인 것도 아닙니다.<br />
+          지금의 나를 이해하기 위해 선택해봅시다.
         </p>
         <EnergyBattery />
-        <p className="panel-description energy-note">
-          에너지가 높다고 더 좋은 사람인 것도, 낮다고 부족한 사람인 것도 아닙니다. 지금의 나를 이해하기 위해 살펴보는 과정이에요.
-        </p>
         <div className="energy-grid">
           {(
             [
