@@ -33,9 +33,9 @@ function PracticeContent() {
           title="잘하고 싶은 마음에, 여유를 더해요."
         >
           <p>
-            지금 내 마음과 가까운 모습을 골라보세요.
+            나를 돌아보는 질문에서 시작해,
             <br />
-            오늘은 딱 하나만 해봐도 충분해요. 우리가 함께할게요.
+            일상에서 실천할 수 있는 작은 변화를 찾아보세요.
           </p>
         </PageIntro>
         <div className="practice-intro-art">
