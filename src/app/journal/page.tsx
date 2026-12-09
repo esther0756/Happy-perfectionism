@@ -208,10 +208,6 @@ function JournalContent() {
           <h2 id="personalized-title"><NotebookPen size={20} aria-hidden="true" /> 나에게 맞는 실천 연습</h2>
           {savedProfile && <span className="badge">{savedProfile.name} 완벽주의</span>}
         </div>
-        <p className="panel-description">
-          원하는 유형을 선택해 보관하면 일상을 기록할 때 해당 유형에 맞는 실천 방법을 다시 볼 수 있습니다.
-          검사 응답과 점수는 저장하지 않습니다.
-        </p>
         <label className="field journal-profile-picker">
           <span>기록에서 참고할 완벽주의 유형</span>
           <select

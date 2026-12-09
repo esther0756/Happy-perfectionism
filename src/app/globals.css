@@ -2871,7 +2871,8 @@ textarea.input {
 .detail-save > p { margin-top: 0; }
 .save-profile-control { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 9px 0; }
 .journal-personalized { margin: 20px 0; }
-.journal-profile-picker { max-width: 320px; margin: 20px 0; }
+.journal-personalized > .panel-heading { margin-bottom: 0; }
+.journal-profile-picker { max-width: 320px; margin: 8px 0 20px; }
 .journal-exercise-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
 .journal-exercise { padding: 18px; background: #f5f6ef; border: 1px solid #e5e9df; border-radius: 9px; }
 .journal-exercise h3 { font-size: 13px; line-height: 1.7; color: #3d5945; margin-bottom: 8px; }
