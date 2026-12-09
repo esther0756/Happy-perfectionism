@@ -15,11 +15,19 @@ const stages = [
 
 export function EnergyBattery() {
   const { data, update, ready } = useApp();
-  const level = data.energy.twoWeekLevel;
+  return <EnergyMeter level={data.energy.twoWeekLevel} ready={ready}
+    onSelect={value => update(d => ({ ...d, energy: { ...d.energy, twoWeekLevel: value } }))} />;
+}
+
+export function EnergyMeter({ level, ready, daily = false, onSelect }: {
+  level: number | null;
+  ready: boolean;
+  daily?: boolean;
+  onSelect: (value: number) => void;
+}) {
   const active = useRef<number | null>(null);
   const select = (value: number) => {
-    if (ready && value !== level)
-      update(d => ({ ...d, energy: { ...d.energy, twoWeekLevel: value } }));
+    if (ready && value !== level) onSelect(value);
   };
   const selectAt = (event: PointerEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -28,7 +36,7 @@ export function EnergyBattery() {
   };
   return (
     <div className="energy-meter">
-      <div className="energy-cells" role="radiogroup" aria-label="최근 2주간 가장 자주 느꼈던 에너지 상태"
+      <div className="energy-cells" role="radiogroup" aria-label={daily ? "오늘 나의 에너지" : "최근 2주간 가장 자주 느꼈던 에너지 상태"}
         onPointerDown={event => {
           if (!ready || !event.isPrimary || event.button !== 0) return;
           active.current = event.pointerId;
@@ -49,7 +57,7 @@ export function EnergyBattery() {
           return (
             <label key={name} style={{ "--fill": filled ? color : "#e7e7e2",
               "--delay": level === null ? "0ms" : (filled ? index : 6 - index) * 18 + "ms" } as CSSProperties}>
-              <input type="radio" name="energy-two-weeks" aria-label={value + "단계 — " + name}
+              <input type="radio" name={daily ? "daily-energy" : "energy-two-weeks"} aria-label={value + "단계 — " + name}
                 checked={level === value} disabled={!ready} onChange={() => select(value)} />
               <span>{value}</span>
             </label>
@@ -57,14 +65,14 @@ export function EnergyBattery() {
         })}
       </div>
       <div className="energy-ends"><span>거의 방전</span><span>full 충전</span></div>
-      <div className="energy-reading" aria-live="polite" aria-atomic="true">
+      {!daily && <div className="energy-reading" aria-live="polite" aria-atomic="true">
         {level === null ? "배터리를 눌러 나의 에너지 상태를 선택해 보세요." : (
           <div key={level}>
             <strong>{level}단계 — {stages[level - 1][0]}</strong>
             <p>{stages[level - 1][1]}</p>
           </div>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

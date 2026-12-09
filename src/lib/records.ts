@@ -11,6 +11,7 @@ const taskSchema = z.object({
   done: z.boolean(),
 });
 const daySchema = z.object({
+  energyLevel: z.number().int().min(1).max(7).optional(),
   tasks: z
     .array(taskSchema)
     .max(100)

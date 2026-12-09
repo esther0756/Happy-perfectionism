@@ -2892,3 +2892,13 @@ textarea.input {
   overflow-wrap: anywhere;
   min-width: 0;
 }
+
+.journal-energy .energy-meter { margin: 12px 0 0; padding: 0 5px 0 0; }
+.journal-energy .energy-cells label { min-height: 28px; }
+@media (min-width: 961px) and (max-width: 1200px) {
+  .journal-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); }
+  .journal-aside { display: flex; }
+}
+@media (max-width: 960px) {
+  .journal-energy { display: none; }
+}
