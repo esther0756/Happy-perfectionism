@@ -12,16 +12,16 @@ const activities = [
   {
     number: "01",
     title: "나의 유형 알아보기",
-    description: "유형 테스트로 나의 강점과 어려움을 알아봐요.",
+    description: ["완벽주의 유형 테스트로 나의 강점과 어려움을 알아봐요."],
     href: "/test",
-    action: "유형 테스트 시작하기",
+    action: "완벽주의 유형 테스트 시작하기",
     icon: Heart,
     tone: "sage",
   },
   {
     number: "02",
     title: "안정형으로 한 걸음",
-    description: "내 유형에 따라 나의 사고 습관을 돌아봐요.",
+    description: ["내 유형에 따라 나의 사고 습관을 돌아봐요."],
     href: "/practice",
     action: "나에게 맞는 마음 연습",
     icon: Leaf,
@@ -30,7 +30,10 @@ const activities = [
   {
     badge: "매일 조금씩",
     title: "일상 속 작은 실천.",
-    description: "매일 매일을 나의 속도로. 할 일 리스트를 정리하고 우선순위, 예상시간을 돌아보며 조정해요.",
+    description: [
+      "매일 매일을 나의 속도로.",
+      "할 일 리스트를 정리하고 우선순위, 예상시간을 돌아보며 조정해요.",
+    ],
     href: "/journal",
     action: "오늘의 기록 시작하기",
     icon: NotebookPen,
@@ -107,7 +110,7 @@ export default function IntroPage() {
                 )}
               </div>
               <h3>{title}</h3>
-              <p>{description}</p>
+              {description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               <span className="card-link">
                 {action} <ArrowUpRight size={18} aria-hidden="true" />
               </span>

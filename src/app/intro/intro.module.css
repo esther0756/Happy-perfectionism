@@ -124,6 +124,10 @@
   border-top: 1px solid var(--line);
 }
 
+.cards p:has(+ p) {
+  margin-bottom: 0.5em;
+}
+
 @container (max-width: 520px) {
   .guide .cards {
     grid-template-columns: 1fr;

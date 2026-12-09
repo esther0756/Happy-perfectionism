@@ -455,6 +455,8 @@ for (const viewport of [
       page.getByRole("heading", { name: "“잘하고 싶은 마음은 누구에게나 있다”" }),
     ).toBeVisible();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.getByRole("navigation", { name: "주요 메뉴" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "메뉴 열기" })).toHaveCount(0);
     const guide = page.getByRole("region", { name: "나를 돌보는 세 가지 시간" });
     await expect(guide.getByRole("heading", { level: 3 })).toHaveText([
       "나의 유형 알아보기",
@@ -465,8 +467,10 @@ for (const viewport of [
     await expect(guide.getByRole("link", { name: /안정형으로 한 걸음/ })).toHaveAttribute("href", "/practice/");
     await expect(guide.getByRole("link", { name: /일상 속 작은 실천/ })).toHaveAttribute("href", "/journal/");
     const start = guide.getByRole("link", { name: "시작하기", exact: true });
+    await expect(guide.getByText("완벽주의 유형 테스트 시작하기", { exact: true })).toBeVisible();
+    await expect(guide.locator("p").filter({ hasText: /^매일 매일을 나의 속도로\.$/ }).locator("+ p")).toContainText("할 일 리스트를");
     await start.scrollIntoViewIfNeeded();
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    await expect(start).toBeInViewport();
     await start.click();
     await expect(page).toHaveURL(/\/test\/$/);
     await expect(page.getByRole("button", { name: "질문 시작하기" })).toBeVisible();
@@ -478,6 +482,7 @@ for (const viewport of [
 
     if (viewport.width < 720) {
       await entry.click();
+      await start.click();
       await page.getByRole("button", { name: "메뉴 열기" }).click();
       await page
         .getByRole("navigation", { name: "주요 메뉴" })

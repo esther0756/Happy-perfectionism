@@ -34,11 +34,13 @@ const navigation = [
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isEntrance = pathname === "/";
+  const isIntro = pathname === "/intro" || pathname === "/intro/";
+  const showNavigation = !isEntrance && !isIntro;
   const recordPage = ["/journal", "/practice", "/about-me", "/privacy"].some(
     (path) => pathname.startsWith(path),
   );
   const [menuRequested, setMenuOpen] = useState(false);
-  const menuOpen = menuRequested && !isEntrance;
+  const menuOpen = menuRequested && showNavigation;
   const sidebar = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -96,7 +98,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     item.href === "/" ? pathname === "/" : pathname.startsWith(item.href),
   );
   const breadcrumb =
-    pathname === "/intro" || pathname === "/intro/"
+    isIntro
       ? (
           <>
             <strong>나의 작은 출발</strong>{" - "}
@@ -118,7 +120,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       )}
       <aside
         ref={sidebar}
-        hidden={isEntrance}
+        hidden={!showNavigation}
         className={`sidebar ${menuOpen ? "open" : ""}`}
         role={menuOpen ? "dialog" : undefined}
         aria-modal={menuOpen || undefined}
@@ -176,10 +178,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
       </aside>
-      <div className={isEntrance ? undefined : "main-shell"} inert={menuOpen}>
+      <div className={showNavigation ? "main-shell" : undefined} inert={menuOpen}>
         <header className="topbar has-home-link" hidden={isEntrance}>
           <div className="breadcrumb">
             <button
+              hidden={!showNavigation}
               ref={menuButton}
               className="mobile-menu-button icon-button"
               aria-label="메뉴 열기"
