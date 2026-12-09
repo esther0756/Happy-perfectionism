@@ -226,8 +226,7 @@ export function AssessmentResult({
         </details>
       </section>
       <p className="source-note">
-        1~20번 출처: {assessmentConfig.source}
-        {outcome.scores.length === 5 && " 21~25번은 프로젝트에서 추가한 충분형 문항입니다."}
+        {assessmentConfig.sourceNote}
         <br />
         질문 자료의 합산 방식에 따른 자기이해용 결과예요. 전문적인 심리 진단을
         대신하지 않으며, 상황에 따라 나의 모습은 달라질 수 있어요.

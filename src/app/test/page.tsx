@@ -144,7 +144,7 @@ export default function TestPage() {
             </button>
           </section>
           <p className="source-note">
-            1~20번 출처: {assessmentConfig.source} 21~25번은 프로젝트에서 추가한 충분형 문항입니다.
+            {assessmentConfig.sourceNote}
             <br />
             전문적인 심리 진단은 아니지만, 나를 돌아보는 데 도움이 될 수 있어요.
           </p>
