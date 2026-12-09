@@ -23,43 +23,46 @@ import { RestTimer } from "./rest-timer";
 import { ScrollToTopLink } from "./scroll-to-top-link";
 import { SaveStatus } from "./ui";
 
-const typesPage = { href: "/types", label: "다섯 가지 완벽주의" };
+const introPage = { href: "/intro", label: "프로젝트 소개 및 이용 안내", id: "intro-submenu" };
+const typesPage = { href: "/types", label: "다섯 가지 완벽주의", id: "types-submenu" };
 
 const navigation = [
-  { href: "/", label: "나의 작은 출발", icon: Home },
-  { href: "/test", label: "나의 완벽주의 테스트", icon: LayoutGrid },
+  { href: "/", label: "나의 작은 출발", icon: Home, subpage: introPage },
+  { href: "/test", label: "나의 완벽주의 테스트", icon: LayoutGrid, subpage: typesPage },
   { href: "/practice", label: "안정형으로 한 걸음", icon: Sprout },
   { href: "/about-me", label: "나를 알아가는 시간", icon: Heart },
   { href: "/journal", label: "기록하며 실천하기", icon: NotebookPen },
 ];
 
-function TestNavigation({ children, onTypesPage, onTestPage, closeMenu }: {
+function NavigationGroup({ children, page, label, childSelected, selected, closeMenu }: {
   children: React.ReactNode;
-  onTypesPage: boolean;
-  onTestPage: boolean;
+  page: typeof typesPage;
+  label: string;
+  childSelected: boolean;
+  selected: boolean;
   closeMenu: () => void;
 }) {
-  const [expanded, setExpanded] = useState(onTypesPage || onTestPage);
+  const [expanded, setExpanded] = useState(childSelected || selected);
   return (
     <div className="test-navigation">
-      <div className={onTypesPage ? "test-nav-row within-types" : "test-nav-row"}>
+      <div className={childSelected ? "test-nav-row within-types" : "test-nav-row"}>
         {children}
         <button
           type="button"
           className="test-nav-toggle"
           aria-expanded={expanded}
-          aria-controls="types-submenu"
-          aria-label={`완벽주의 테스트 하위 메뉴 ${expanded ? "접기" : "펼치기"}`}
+          aria-controls={page.id}
+          aria-label={`${label} 하위 메뉴 ${expanded ? "접기" : "펼치기"}`}
           onClick={() => setExpanded(!expanded)}
         >
           <ChevronDown size={16} aria-hidden="true" />
         </button>
       </div>
-      <div id="types-submenu" className="test-submenu" hidden={!expanded}>
-        <Link href={typesPage.href} className={`nav-link ${onTypesPage ? "active" : ""}`}
-          aria-current={onTypesPage ? "page" : undefined} onClick={closeMenu}>
+      <div id={page.id} className="test-submenu" hidden={!expanded}>
+        <Link href={page.href} className={`nav-link ${childSelected ? "active" : ""}`}
+          aria-current={childSelected ? "page" : undefined} onClick={closeMenu}>
           <BookOpen size={16} strokeWidth={1.7} />
-          <span>{typesPage.label}</span>
+          <span>{page.label}</span>
         </Link>
       </div>
     </div>
@@ -179,7 +182,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </button>
         <div className="nav-caption">나를 위한 작은 여정</div>
         <nav aria-label="주요 메뉴">
-          {navigation.map(({ href, label, icon: Icon }) => {
+          {navigation.map(({ href, label, icon: Icon, subpage }) => {
             const selected =
               href === "/" ? pathname === "/" : pathname.startsWith(href);
             const link = (
@@ -195,11 +198,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 {href === "/journal" && <span className="nav-dot" />}
               </Link>
             );
-            return href === "/test" ? (
-              <TestNavigation key={`test-menu-${pathname}`} onTypesPage={onTypesPage} onTestPage={selected}
+            return subpage ? (
+              <NavigationGroup key={`${subpage.id}-${pathname}`} page={subpage} label={label}
+                childSelected={pathname.startsWith(subpage.href)} selected={selected}
                 closeMenu={() => setMenuOpen(false)}>
                 {link}
-              </TestNavigation>
+              </NavigationGroup>
             ) : link;
           })}
         </nav>
