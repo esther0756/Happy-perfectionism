@@ -5,12 +5,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   BatteryMedium,
-  Check,
-  Compass,
   Heart,
   Landmark,
 } from "lucide-react";
-import { values } from "@/lib/content";
+import { ValuePicker } from "@/components/value-picker";
 import { useApp } from "@/lib/state";
 import { PageIntro, StorageNotice } from "@/components/ui";
 
@@ -24,16 +22,6 @@ const levels = [
 
 export default function AboutMePage() {
   const { data, update, ready } = useApp();
-  const visibleValues = [...values, ...data.values.filter(value => !values.includes(value))];
-  const toggleValue = (value: string) =>
-    update((d) => ({
-      ...d,
-      values: d.values.includes(value)
-        ? d.values.filter((v) => v !== value)
-        : d.values.length < 3
-          ? [...d.values, value]
-          : d.values,
-    }));
   const setEnergy = (key: "easy" | "demanding" | "restoring", value: string) =>
     update((d) => ({ ...d, energy: { ...d.energy, [key]: value } }));
   return (
@@ -48,40 +36,7 @@ export default function AboutMePage() {
           좋아하는 것과 지치는 것을 알아가는 일부터 시작해요.
         </p>
       </PageIntro>
-      <section className="panel">
-        <div className="panel-heading">
-          <h2>
-            <Compass size={20} />
-            나에게 중요한 가치 세 가지
-          </h2>
-          <span className="badge" aria-live="polite">
-            {data.values.length} / 3 선택
-          </span>
-        </div>
-        <p className="panel-description">
-          지금의 나에게 가장 소중한 가치를 골라보세요. 언제든 바꿔도 괜찮아요.
-        </p>
-        <div className="value-grid">
-          {visibleValues.map((v) => (
-            <button
-              key={v}
-              className="value-card"
-              aria-pressed={data.values.includes(v)}
-              disabled={
-                !ready || (data.values.length === 3 && !data.values.includes(v))
-              }
-              onClick={() => toggleValue(v)}
-            >
-              {data.values.includes(v) && <Check size={14} />} {v}
-            </button>
-          ))}
-        </div>
-        <p className="value-summary" aria-live="polite">
-          {data.values.length === 3
-            ? `${data.values.join(", ")} — 이 가치들을 오늘의 작은 선택에도 담아볼까요? 바꾸려면 고른 가치를 한 번 더 눌러주세요.`
-            : "어떤 삶을 살고 싶은지 떠올리면 고르기가 조금 쉬워질 거예요."}
-        </p>
-      </section>
+      <ValuePicker />
       <section className="panel energy-panel">
         <div className="panel-heading">
           <h2>

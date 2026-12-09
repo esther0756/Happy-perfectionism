@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { values } from "@/lib/content";
 
 const taskSchema = z.object({
   id: z.string().min(1).max(100),
@@ -25,8 +24,19 @@ const typeTotal = z.number().int().min(5).max(20);
 const resultTotalsSchema = z.object({
   avoidant: typeTotal, controlling: typeTotal, "self-critical": typeTotal, balanced: typeTotal, sufficient: typeTotal.optional(),
 });
-// Older records and backup files can contain choices retired from the picker.
-const storedValues = new Set([...values, "관계", "안정", "배움", "즐거움", "기여", "성실함"]);
+const valueName = z.string().trim().min(1).max(60);
+const valueList = (limit: number) => z.array(valueName).max(limit)
+  .refine(list => new Set(list).size === list.length);
+
+const valuePickerSchema = z.object({
+  stage: z.enum(["choose", "narrow", "done"]),
+  shortlist: valueList(10),
+  finalists: valueList(5),
+}).refine(picker =>
+  (picker.stage === "choose" || picker.shortlist.length === 10) &&
+  picker.finalists.every(value => picker.shortlist.includes(value)) &&
+  (picker.stage !== "done" || picker.finalists.length >= 3)
+);
 
 export const dataSchema = z.object({
   version: z.literal(1),
@@ -34,10 +44,8 @@ export const dataSchema = z.object({
   selectedProfile: z.enum(["avoidant", "controlling", "self-critical", "balanced", "sufficient"]).nullable().default(null),
   savedResultTotals: resultTotalsSchema.optional(),
   profileFromAssessment: z.boolean().optional(),
-  values: z
-    .array(z.string().refine((value) => storedValues.has(value)))
-    .max(3)
-    .refine((selected) => new Set(selected).size === selected.length),
+  values: valueList(5),
+  valuePicker: valuePickerSchema.optional(),
   energy: z.object({
     easy: z.string().max(2000),
     demanding: z.string().max(2000),

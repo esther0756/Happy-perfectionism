@@ -48,7 +48,7 @@ test("기본 자동 저장은 새로고침·새 탭에서도 유지되고 다른
   );
   await expect(page.getByLabel("파일 열고 제목 쓰기 완료")).toBeVisible();
   const saved = await stored(page);
-  expect(saved.data.values).toEqual(["건강"]);
+  expect(saved.data.valuePicker.shortlist).toEqual(["건강"]);
   expect(saved.data.energy.easy).toBe("조용히 자료 읽기");
   expect(saved.data.practice["avoidant:experience"]).toBe(
     "시작 전에 오래 망설였어요",
@@ -87,13 +87,17 @@ test("실제 백업 다운로드·확인 후 복원·취소·잘못된 파일 �
       requests.push(request.url());
   });
   await page.goto("/about-me/");
+  await page.getByLabel("나만의 가치 추가").fill("가치 백업기록");
+  await page.getByRole("button", { name: "추가", exact: true }).click();
   await page.getByLabel("비교적 편하게 하는 일").fill("백업기록 원래 메모");
   await page.locator(".save-status").click();
   const { text, backup } = await downloadBackup(page);
+  expect(backup.data.valuePicker?.shortlist).toEqual(["가치 백업기록"]);
   expect(backup.data.energy.easy).toBe("백업기록 원래 메모");
   expect(text).not.toContain("answers");
   expect(text).not.toContain("scores");
   await page.goto("/about-me/");
+  await page.getByRole("button", { name: "가치 백업기록", exact: true }).click();
   await page.getByLabel("비교적 편하게 하는 일").fill("복원 전 현재 메모");
   await page.locator(".save-status").click();
   const file = {
@@ -109,6 +113,7 @@ test("실제 백업 다운로드·확인 후 복원·취소·잘못된 파일 �
   expect((await stored(page)).data.energy.easy).toBe("복원 전 현재 메모");
   await page.locator('input[type="file"]').setInputFiles(file);
   await modal.getByRole("button", { name: "이 기록으로 불러오기" }).click();
+  expect((await stored(page)).data.valuePicker.shortlist).toEqual(["가치 백업기록"]);
   expect((await stored(page)).data.energy.easy).toBe("백업기록 원래 메모");
   const before = await page.evaluate(
     (key) => localStorage.getItem(key),
@@ -273,18 +278,18 @@ test("화면보다 최신인 기록에 편집 제한을 적용해 저장본이 �
     await page.getByRole("button", { name: value, exact: true }).click();
   await page.evaluate((key) => {
     const latest = JSON.parse(localStorage.getItem(key)!);
-    latest.data.values.push("성장");
+    latest.data.valuePicker.shortlist.push("성장", "가족", "신뢰", "신념", "자연", "감사", "용기있는도전");
     localStorage.setItem(key, JSON.stringify(latest));
   }, STORAGE_KEY);
   await page.getByRole("button", { name: "경제적 안정", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "경제적 안정", exact: true }),
+    page.getByRole("button", { name: "선택 완료", exact: true }),
   ).toBeDisabled();
-  expect((await stored(page)).data.values).toEqual(["건강", "재미", "성장"]);
+  expect((await stored(page)).data.valuePicker.shortlist).toHaveLength(10);
   await page.reload();
   await expect(
     page.getByRole("button", { name: "성장", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+  ).toBeVisible();
   await expect(page.locator(".storage-notice [role='alert']")).toHaveCount(0);
 });
 

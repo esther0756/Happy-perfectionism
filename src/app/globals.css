@@ -2834,3 +2834,17 @@ textarea.input {
 .journal-exercise p { font-size: 12px; line-height: 1.85; color: #626d57; margin-bottom: 12px; }
 @media(max-width:850px) { .journal-exercise-list { grid-template-columns: 1fr; } }
 @media(max-width:600px) { .detail-section { padding: 22px 19px; } .detail-cycle { gap: 4px; } .detail-cycle-step { font-size: 10px; } .detail-cycle-step span { padding: 8px; } .detail-cycle-step svg { width: 11px; } }
+
+.value-entry {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.value-entry .field {
+  min-width: 0;
+}
+.value-picker :is(.value-card, .value-summary) {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
