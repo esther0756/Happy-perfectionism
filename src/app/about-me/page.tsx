@@ -10,17 +10,10 @@ import {
   GraduationCap,
   ScanFace,
 } from "lucide-react";
+import { EnergyBattery } from "@/components/energy-battery";
 import { ValuePicker } from "@/components/value-picker";
 import { useApp } from "@/lib/state";
 import { PageIntro, StorageNotice } from "@/components/ui";
-
-const levels = [
-  "쉴 시간이 많이 필요한 편이에요",
-  "에너지가 조금 부족해요",
-  "일상을 꾸려갈 만큼 있어요",
-  "여유가 있는 편이에요",
-  "에너지가 넉넉해요",
-];
 
 const resources = [
   {
@@ -72,40 +65,19 @@ export default function AboutMePage() {
         <div className="panel-heading">
           <h2>
             <BatteryMedium size={21} />
-            요즘 나의 평균 에너지 돌아보기
+            요즘 나의 에너지는 어느 정도인가요?
           </h2>
         </div>
         <p className="panel-description">
-          요즘의 일상을 떠올려 보세요. 평소에 쓸 수 있는 에너지가 어느 정도인지 골라보세요.
+          우리는 매일 같은 에너지로 살아가지 않습니다. 어떤 날은 활력이 넘치고, 어떤 날은 평소보다 쉽게 지치기도 합니다.
         </p>
-        <div className="energy-range">
-          <label htmlFor="energy-level">
-            <span>요즘 나는 대체로 에너지가 얼마나 있나요?</span>
-            <strong>{data.energy.level} / 5</strong>
-          </label>
-          <input
-            id="energy-level"
-            type="range"
-            min={1}
-            max={5}
-            value={data.energy.level}
-            disabled={!ready}
-            aria-valuetext={levels[data.energy.level - 1]}
-            onChange={(e) =>
-              update((d) => ({
-                ...d,
-                energy: { ...d.energy, level: Number(e.target.value) },
-              }))
-            }
-          />
-          <div className="range-labels">
-            <span>{levels[0]}</span>
-            <span>에너지가 넉넉해요</span>
-          </div>
-          <p className="fine-print mt-3" aria-live="polite">
-            {levels[data.energy.level - 1]}
-          </p>
-        </div>
+        <p className="panel-description">
+          최근 2주간의 일상을 떠올려 보세요. <strong>가장 자주 느꼈던 나의 에너지 상태</strong>는 어디에 가까운가요?
+        </p>
+        <EnergyBattery />
+        <p className="panel-description energy-note">
+          에너지가 높다고 더 좋은 사람인 것도, 낮다고 부족한 사람인 것도 아닙니다. 지금의 나를 이해하기 위해 살펴보는 과정이에요.
+        </p>
         <div className="energy-grid">
           {(
             [

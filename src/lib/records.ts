@@ -50,7 +50,8 @@ export const dataSchema = z.object({
     easy: z.string().max(2000),
     demanding: z.string().max(2000),
     restoring: z.string().max(2000),
-    level: z.number().int().min(1).max(5),
+    level: z.number().int().min(1).max(5).optional(), // Earlier five-point scale
+    twoWeekLevel: z.number().int().min(1).max(7).nullable().default(null),
   }),
   practice: z.record(z.string().max(100), z.string().max(3000)),
   days: z.record(
@@ -79,7 +80,7 @@ export function emptyData(): AppData {
     version: 1,
     selectedProfile: null,
     values: [],
-    energy: { easy: "", demanding: "", restoring: "", level: 3 },
+    energy: { easy: "", demanding: "", restoring: "", twoWeekLevel: null },
     practice: {},
     days: {},
   };

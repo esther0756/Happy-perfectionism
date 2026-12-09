@@ -1778,25 +1778,68 @@ textarea.input {
 .energy-panel {
   margin-top: 24px;
 }
-.energy-range {
-  background: #f5f4eb;
+.energy-meter {
+  max-width: 34rem;
+  margin: 1.25rem auto 1rem;
+  padding-inline: 8px;
+}
+.energy-cells {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #a38d78;
   border-radius: 8px;
-  padding: 22px;
-  margin: 20px 0;
+  touch-action: pan-y;
+  user-select: none;
 }
-.energy-range > label {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
-  margin-bottom: 17px;
+.energy-cells::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 30%;
+  height: 40%;
+  width: 4px;
+  border-radius: 0 3px 3px 0;
+  background: #af9c88;
 }
-.range-labels {
-  display: flex;
-  justify-content: space-between;
-  color: #626d57;
-  font-size: 10px;
-  margin-top: 7px;
+.energy-cells label {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+  min-height: 40px;
+}
+.energy-cells input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.energy-cells label span {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  color: #342f26;
+  background: var(--fill);
+  transition: background-color 150ms ease var(--delay);
+}
+.energy-cells input:checked + span { box-shadow: inset 0 0 0 2px #76634d; font-weight: 700; }
+.energy-cells input:focus-visible + span { outline: 2px solid #314d3d; outline-offset: 2px; }
+.energy-ends { display: flex; justify-content: space-between; margin-top: 5px; }
+.energy-ends, .energy-reading { color: #626d57; font-size: 12px; }
+.energy-reading { margin-top: 12px; min-height: 3.5em; text-align: center; }
+.energy-reading strong { color: #384b3d; font-size: 14px; }
+.energy-reading p { margin-top: 3px; }
+.energy-note { margin-bottom: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+  .energy-reading > div { animation: energy-appear 160ms ease-out; }
+  @keyframes energy-appear { from { opacity: .45; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .energy-cells label span { transition: none; }
 }
 .energy-grid {
   display: grid;
