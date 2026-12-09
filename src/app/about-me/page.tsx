@@ -24,6 +24,7 @@ const levels = [
 
 export default function AboutMePage() {
   const { data, update, ready } = useApp();
+  const visibleValues = [...values, ...data.values.filter(value => !values.includes(value))];
   const toggleValue = (value: string) =>
     update((d) => ({
       ...d,
@@ -61,7 +62,7 @@ export default function AboutMePage() {
           지금의 나에게 가장 소중한 가치를 골라보세요. 언제든 바꿔도 괜찮아요.
         </p>
         <div className="value-grid">
-          {values.map((v) => (
+          {visibleValues.map((v) => (
             <button
               key={v}
               className="value-card"

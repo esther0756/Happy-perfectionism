@@ -25,6 +25,9 @@ const typeTotal = z.number().int().min(5).max(20);
 const resultTotalsSchema = z.object({
   avoidant: typeTotal, controlling: typeTotal, "self-critical": typeTotal, balanced: typeTotal, sufficient: typeTotal.optional(),
 });
+// Older records and backup files can contain choices retired from the picker.
+const storedValues = new Set([...values, "관계", "안정", "배움", "즐거움", "기여", "성실함"]);
+
 export const dataSchema = z.object({
   version: z.literal(1),
   // Optional on older saved records and backups: existing data remains readable.
@@ -32,7 +35,7 @@ export const dataSchema = z.object({
   savedResultTotals: resultTotalsSchema.optional(),
   profileFromAssessment: z.boolean().optional(),
   values: z
-    .array(z.string().refine((value) => values.includes(value)))
+    .array(z.string().refine((value) => storedValues.has(value)))
     .max(3)
     .refine((selected) => new Set(selected).size === selected.length),
   energy: z.object({

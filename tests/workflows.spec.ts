@@ -279,18 +279,19 @@ test("보관하지 않는 기록은 새로고침으로 초기화된다", async (
 
 test("가치 세 개 제한, 에너지 기록 보관 및 보관 해제", async ({ page }) => {
   await page.goto("/about-me/");
-  for (const value of ["성장", "건강", "관계"])
+  await expect(page.locator(".value-card")).toHaveCount(32);
+  for (const value of ["성장", "건강", "재미"])
     await page.getByRole("button", { name: value, exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "안정", exact: true }),
+    page.getByRole("button", { name: "경제적 안정", exact: true }),
   ).toBeDisabled();
   await page.getByRole("button", { name: "성장", exact: true }).click();
-  await page.getByRole("button", { name: "안정", exact: true }).click();
+  await page.getByRole("button", { name: "경제적 안정", exact: true }).click();
   await page.getByLabel("에너지가 많이 드는 일").fill("오래 이어지는 회의");
   await page.getByLabel("이 브라우저에 활동 기록 보관하기").check();
   await page.reload();
   await expect(
-    page.getByRole("button", { name: "안정", exact: true }),
+    page.getByRole("button", { name: "경제적 안정", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByLabel("에너지가 많이 드는 일")).toHaveValue(
     "오래 이어지는 회의",

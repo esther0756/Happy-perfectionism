@@ -141,7 +141,8 @@ test("기존 v1 기록을 보존하고 다음 편집부터 새 저장 형식으�
   page,
 }) => {
   const legacy = emptyData();
-  legacy.values = ["성장"];
+  legacy.values = ["성장", "관계"];
+  expect(readBackup(createBackup(legacy)).data.values).toEqual(legacy.values);
   legacy.energy.easy = "예전에 남긴 메모";
   await page.addInitScript(
     ({ key, value }) => {
@@ -154,12 +155,13 @@ test("기존 v1 기록을 보존하고 다음 편집부터 새 저장 형식으�
   await expect(page.getByLabel("비교적 편하게 하는 일")).toHaveValue(
     "예전에 남긴 메모",
   );
+  await expect(page.getByRole("button", { name: "관계", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("에너지가 많이 드는 일").fill("새로운 메모");
   expect(await stored(page)).toMatchObject({
     storageVersion: 2,
     enabled: true,
     data: {
-      values: ["성장"],
+      values: ["성장", "관계"],
       energy: { easy: "예전에 남긴 메모", demanding: "새로운 메모" },
     },
   });
@@ -267,18 +269,18 @@ test("화면보다 최신인 기록에 편집 제한을 적용해 저장본이 �
   page,
 }) => {
   await page.goto("/about-me/");
-  for (const value of ["건강", "관계"])
+  for (const value of ["건강", "재미"])
     await page.getByRole("button", { name: value, exact: true }).click();
   await page.evaluate((key) => {
     const latest = JSON.parse(localStorage.getItem(key)!);
     latest.data.values.push("성장");
     localStorage.setItem(key, JSON.stringify(latest));
   }, STORAGE_KEY);
-  await page.getByRole("button", { name: "안정", exact: true }).click();
+  await page.getByRole("button", { name: "경제적 안정", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "안정", exact: true }),
+    page.getByRole("button", { name: "경제적 안정", exact: true }),
   ).toBeDisabled();
-  expect((await stored(page)).data.values).toEqual(["건강", "관계", "성장"]);
+  expect((await stored(page)).data.values).toEqual(["건강", "재미", "성장"]);
   await page.reload();
   await expect(
     page.getByRole("button", { name: "성장", exact: true }),
