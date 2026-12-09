@@ -47,7 +47,7 @@ const resources = [
   {
     title: "학교에서 제공하는 심리 검사",
     icon: GraduationCap,
-    description: "우리 학교 상담실이나 학생상담센터에 어떤 심리 검사가 있는지, 어떻게 신청하는지 문의해 보세요.",
+    description: "우리 학교 학생상담센터에서 제공하는 심리 검사와 신청 방법을 검색해보세요.",
   },
 ];
 
