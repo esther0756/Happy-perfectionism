@@ -2901,5 +2901,25 @@ textarea.input {
   .journal-aside { display: flex; }
 }
 @media (max-width: 960px) {
-  .journal-energy { display: none; }
+  .journal-top { display: block; }
+  .journal-top .date-picker { gap: 5px; margin: 0 0 16px; padding: 0; }
+  .date-picker > svg { display: none; }
+  .date-picker input { width: 112px; min-width: 0; padding: 8px 4px; }
+  .date-picker .button { padding: 6px 4px; }
+  .date-picker .journal-energy {
+    flex: 1; min-width: 0; max-width: 200px; margin-left: auto; padding: 2px 4px;
+  }
+  .date-picker .journal-energy .panel-heading { margin: 0; }
+  .date-picker .journal-energy h2 { font-size: 10px; line-height: 1.2; }
+  .date-picker .journal-energy h2 svg, .date-picker .energy-ends { display: none; }
+  .date-picker .journal-energy .energy-meter { margin: 1px 0 0; }
+  .date-picker .energy-cells { padding: 1px; gap: 1px; border-radius: 4px; }
+  .date-picker .energy-cells label { min-height: 22px; }
+  .date-picker .energy-cells span { font-size: 10px; }
+  .date-picker .energy-cells input { width: 100%; padding: 0; }
+  .journal-exercise-list { gap: 5px; }
+  .journal-exercise { padding: 7px 10px; }
+  .journal-exercise h3 { margin: 0; }
+  .journal-profile-picker { margin-bottom: 10px; }
+  .journal-aside:empty { display: none; }
 }

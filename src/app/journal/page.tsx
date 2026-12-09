@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -50,8 +50,16 @@ function timeEnd(task: Task) {
   return `${String(Math.floor(end / 60) % 24).padStart(2, "0")}:${String(end % 60).padStart(2, "0")}${end >= 1440 ? " (다음 날)" : ""}`;
 }
 
+const mobileLayout = "(max-width: 960px)";
+function subscribeToLayout(notify: () => void) {
+  const query = window.matchMedia(mobileLayout);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
 function JournalContent() {
   const { data, update, selectProfile, ready } = useApp();
+  const mobile = useSyncExternalStore(subscribeToLayout, () => window.matchMedia(mobileLayout).matches, () => false);
   const search = useSearchParams();
   const [date, setDate] = useState("");
   const [taskForm, setTaskForm] = useState<Task | null>(null);
@@ -137,6 +145,65 @@ function JournalContent() {
   if (!ready || !date)
     return <p className="loading">오늘의 기록장을 펼치고 있어요.</p>;
 
+  const scheduleCard = (
+    <section className="panel">
+      <div className="panel-heading">
+        <h2>
+          <CalendarDays size={20} />
+          하루에 배치하기
+        </h2>
+      </div>
+      <p className="panel-description">
+        할 일을 추가하거나 수정할 때 시작 시간을 정할 수 있어요.
+      </p>
+      {scheduled.length ? (
+        <div className="schedule-list">
+          {scheduled.map((task) => (
+            <div key={task.id} className="schedule-item">
+              <time>
+                {task.time} — {timeEnd(task)}
+              </time>
+              <p>
+                {task.done && <Check size={12} className="inline mr-1" />}
+                {task.title}
+              </p>
+              {task.delegate && (
+                <small>{task.delegate}에게 부탁할 일</small>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="fine-print py-4">
+          아직 시간을 정한 일이 없어요.
+          <br />
+          수업과 약속 사이, 가능한 때를 골라봐요.
+        </p>
+      )}
+      {overlaps.length > 0 && (
+        <div className="gentle-note mb-4">
+          시간이 겹치는 일이 있어요. 예상 시간을 줄이거나 시작 시간을
+          옮겨보세요.
+        </div>
+      )}
+      <div className="schedule-rest">
+        <Coffee size={16} />
+        일과 일 사이에 5~10분의 여유
+      </div>
+      <p className="fine-print mt-3">
+        메뉴의 ‘쉼도 계획의 일부예요’에서 휴식 알림을 켤 수 있어요.
+      </p>
+    </section>
+  );
+  const energyCard = (
+    <section className="panel journal-energy" aria-labelledby="daily-energy-title">
+      <div className="panel-heading">
+        <h2 id="daily-energy-title"><BatteryMedium size={20} />오늘 나의 에너지</h2>
+      </div>
+      <EnergyMeter daily level={day.energyLevel ?? null} ready={ready && Boolean(date)}
+        onSelect={value => updateDay(d => ({ ...d, energyLevel: value }))} />
+    </section>
+  );
   return (
     <>
       <div className="journal-top">
@@ -177,6 +244,7 @@ function JournalContent() {
           >
             오늘
           </button>
+          {mobile && energyCard}
         </div>
       </div>
       <div className="journal-summary">
@@ -253,8 +321,7 @@ function JournalContent() {
               </button>
             </div>
             <p className="panel-description">
-              내 가치, 오늘의 에너지와 현실을 생각하며 순서를 정해보세요.
-              완료한 일은 아래에 모여요. 각 묶음에서는 우선순위와 시작 시각 순으로, 시각이 없는 일은 같은 우선순위의 뒤에 보여요.
+              할 일 리스트로 유용해요. 나의 가치와 에너지를 생각하며 우선순위를 매겨보고, 도움을 청할 대상도 생각해볼 수 있어요.
             </p>
             {data.values.length > 0 && (
               <div className="gentle-note mb-5">
@@ -345,6 +412,7 @@ function JournalContent() {
               </p>
             )}
           </section>
+          {mobile && scheduleCard}
           <section className="panel reflection-panel">
             <div className="panel-heading">
               <h2>
@@ -400,62 +468,9 @@ function JournalContent() {
           </section>
         </div>
         <aside className="journal-aside">
-          <section className="panel journal-energy" aria-labelledby="daily-energy-title">
-            <div className="panel-heading">
-              <h2 id="daily-energy-title"><BatteryMedium size={20} />오늘 나의 에너지</h2>
-            </div>
-            <EnergyMeter daily level={day.energyLevel ?? null} ready={ready && Boolean(date)}
-              onSelect={value => updateDay(d => ({ ...d, energyLevel: value }))} />
-          </section>
-          <section className="panel">
-            <div className="panel-heading">
-              <h2>
-                <CalendarDays size={20} />
-                하루에 배치하기
-              </h2>
-            </div>
-            <p className="panel-description">
-              할 일을 추가하거나 수정할 때 시작 시간을 정할 수 있어요.
-            </p>
-            {scheduled.length ? (
-              <div className="schedule-list">
-                {scheduled.map((task) => (
-                  <div key={task.id} className="schedule-item">
-                    <time>
-                      {task.time} — {timeEnd(task)}
-                    </time>
-                    <p>
-                      {task.done && <Check size={12} className="inline mr-1" />}
-                      {task.title}
-                    </p>
-                    {task.delegate && (
-                      <small>{task.delegate}에게 부탁할 일</small>
-                    )}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="fine-print py-4">
-                아직 시간을 정한 일이 없어요.
-                <br />
-                수업과 약속 사이, 가능한 때를 골라봐요.
-              </p>
-            )}
-            {overlaps.length > 0 && (
-              <div className="gentle-note mb-4">
-                시간이 겹치는 일이 있어요. 예상 시간을 줄이거나 시작 시간을
-                옮겨보세요.
-              </div>
-            )}
-            <div className="schedule-rest">
-              <Coffee size={16} />
-              일과 일 사이에 5~10분의 여유
-            </div>
-            <p className="fine-print mt-3">
-              메뉴의 ‘쉼도 계획의 일부예요’에서 휴식 알림을 켤 수 있어요.
-            </p>
-          </section>
-          <section className="panel">
+          {!mobile && energyCard}
+          {!mobile && scheduleCard}
+          {!mobile && <section className="panel">
             <span className="eyebrow">혼자 다 하지 않아도 괜찮아요</span>
             <h2 className="!text-base">누구와 나눌 수 있을까요?</h2>
             <p className="panel-description">
@@ -473,7 +488,7 @@ function JournalContent() {
             <Link href="/about-me" className="text-link">
               내 에너지 다시 살펴보기 <ArrowRight size={14} />
             </Link>
-          </section>
+          </section>}
           {dates.length > 0 && (
             <section className="panel">
               <label className="field">
