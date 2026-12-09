@@ -777,7 +777,8 @@ p {
 }
 .types-heading {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
+  padding-inline-end: clamp(0px, 4vw, 60px);
   justify-content: space-between;
   gap: 20px;
   margin: 8px 0 31px;
@@ -791,6 +792,8 @@ p {
 @media (max-width: 720px) {
   .types-heading {
     flex-direction: column;
+    align-items: flex-start;
+    padding-inline-end: 0;
     gap: 14px;
   }
 }

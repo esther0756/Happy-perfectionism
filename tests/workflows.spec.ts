@@ -182,8 +182,10 @@ test("유형 안내의 내 유형 버튼은 미검사 시 테스트로 연결하
     const button = await link.boundingBox();
     expect(intro).toBeTruthy();
     expect(button).toBeTruthy();
-    if (width > 720) expect(button!.x).toBeGreaterThanOrEqual(intro!.x + intro!.width);
-    else expect(button!.y).toBeGreaterThanOrEqual(intro!.y + intro!.height);
+    if (width > 720) {
+      expect(button!.x).toBeGreaterThanOrEqual(intro!.x + intro!.width);
+      expect(button!.y + button!.height).toBeCloseTo(intro!.y + intro!.height, 0);
+    } else expect(button!.y).toBeGreaterThanOrEqual(intro!.y + intro!.height);
   }
   await link.click();
   await expect(page.getByRole("button", { name: "질문 시작하기" })).toBeVisible();
