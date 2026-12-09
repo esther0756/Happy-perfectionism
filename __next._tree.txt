@@ -1,0 +1,5 @@
+:HL["/Happy-perfectionism/_next/static/chunks/1ktvfvmvcomk9.css","style"]
+:HC["/",""]
+:HL["/Happy-perfectionism/_next/static/chunks/1mwpdgkh3jt0a.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"zHZhwMjxtmoyLqzwEYTA2","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
