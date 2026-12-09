@@ -196,9 +196,9 @@ function JournalContent() {
     </section>
   );
   const energyCard = (
-    <section className="panel journal-energy" aria-labelledby="daily-energy-title">
+    <section className={mobile ? "journal-energy" : "panel journal-energy"} aria-labelledby="daily-energy-title">
       <div className="panel-heading">
-        <h2 id="daily-energy-title"><BatteryMedium size={20} />오늘 나의 에너지</h2>
+        <h2 id="daily-energy-title"><BatteryMedium size={20} />{mobile ? "오늘 나의 에너지 선택하기" : "오늘 나의 에너지"}</h2>
       </div>
       <EnergyMeter daily level={day.energyLevel ?? null} ready={ready && Boolean(date)}
         onSelect={value => updateDay(d => ({ ...d, energyLevel: value }))} />

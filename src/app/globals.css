@@ -2912,8 +2912,9 @@ textarea.input {
   .date-picker .journal-energy .panel-heading { margin: 0; }
   .date-picker .journal-energy h2 { font-size: 10px; line-height: 1.2; }
   .date-picker .journal-energy h2 svg, .date-picker .energy-ends { display: none; }
-  .date-picker .journal-energy .energy-meter { margin: 1px 0 0; }
-  .date-picker .energy-cells { padding: 1px; gap: 1px; border-radius: 4px; }
+  .date-picker .journal-energy .energy-meter { margin: 2px 0 0; padding-right: 7px; }
+  .date-picker .energy-cells { padding: 2px; gap: 1px; border: 2px solid #655746; border-radius: 6px; }
+  .date-picker .energy-cells::after { left: calc(100% + 2px); width: 5px; height: 46%; top: 27%; background: #655746; }
   .date-picker .energy-cells label { min-height: 22px; }
   .date-picker .energy-cells span { font-size: 10px; }
   .date-picker .energy-cells input { width: 100%; padding: 0; }
