@@ -19,7 +19,7 @@ async function addTask(page: Page, title: string) {
   await page.getByRole("textbox", { name: "어떤 일을 해볼까요?" }).fill(title);
   await page.getByLabel("예상 시간 (분)").fill("30");
   await page.getByLabel("나에게 맞는 우선순위").selectOption("high");
-  await page.getByLabel("누구에게 부탁할 수 있나요?").fill("친구");
+  await page.getByLabel("혼자 하기 어렵다면, 누구에게 부탁할 수 있을까요?").fill("친구");
   await page.getByLabel("언제 시작하면 좋을까요?").fill("10:00");
   await page.getByRole("button", { name: "오늘에 담기", exact: true }).click();
 }

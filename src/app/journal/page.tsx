@@ -2,9 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
 import {
-  ArrowRight,
   BatteryMedium,
   CalendarDays,
   Check,
@@ -471,25 +469,6 @@ function JournalContent() {
         <aside className="journal-aside">
           {!mobile && energyCard}
           {!mobile && scheduleCard}
-          {!mobile && <section className="panel">
-            <span className="eyebrow">혼자 다 하지 않아도 괜찮아요</span>
-            <h2 className="!text-base">누구와 나눌 수 있을까요?</h2>
-            <p className="panel-description">
-              도움을 요청하는 것도 나를 돌보는 능력이에요. 할 일에 부탁할 사람을
-              적어보세요.
-            </p>
-            {day.tasks
-              .filter((t) => t.delegate)
-              .map((t) => (
-                <div key={t.id} className="response-item">
-                  <span>{t.title}</span>
-                  <span>{t.delegate}</span>
-                </div>
-              ))}
-            <Link href="/about-me" className="text-link">
-              내 에너지 다시 살펴보기 <ArrowRight size={14} />
-            </Link>
-          </section>}
           {dates.length > 0 && (
             <section className="panel">
               <label className="field">
@@ -598,7 +577,7 @@ function JournalContent() {
             </label>
             <label className="field">
               <span>
-                누구에게 부탁할 수 있나요?{" "}
+                혼자 하기 어렵다면, 누구에게 부탁할 수 있을까요?{" "}
                 <small className="field-hint">선택</small>
               </span>
               <input
