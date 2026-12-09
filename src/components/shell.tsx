@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
-  ArrowLeft,
   ArrowUpRight,
   BookOpen,
   ChevronDown,
@@ -20,7 +19,6 @@ import {
 } from "lucide-react";
 import { BrandMark } from "./illustrations";
 import { RestTimer } from "./rest-timer";
-import { ScrollToTopLink } from "./scroll-to-top-link";
 import { SaveStatus } from "./ui";
 
 const introPage = { href: "/intro", label: "프로젝트 소개 및 이용 안내", id: "intro-submenu" };
@@ -225,7 +223,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
       <div className={showNavigation ? "main-shell" : undefined} inert={menuOpen}>
-        <header className="topbar has-home-link" hidden={isEntrance}>
+        <header className="topbar" hidden={isEntrance}>
           <div className="breadcrumb">
             <button
               hidden={!showNavigation}
@@ -241,10 +239,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <ChevronRight size={13} />
             <span>{breadcrumb}</span>
           </div>
-          <ScrollToTopLink className="text-link topbar-home-link" href="/">
-            <ArrowLeft size={15} aria-hidden="true" />
-            첫 화면으로 돌아가기
-          </ScrollToTopLink>
           <div className="topbar-message">
             {recordPage ? (
               <SaveStatus />

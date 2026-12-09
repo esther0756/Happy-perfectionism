@@ -391,7 +391,8 @@ test("모바일 메뉴를 닫아도 휴식 알림이 나타나고 키보드로 �
   await page.getByRole("button", { name: "휴식 알림 시작" }).click();
   await page.locator(".mobile-menu-close").click();
   await expect(page.getByText("25:00")).toBeVisible();
-  await page.getByRole("link", { name: "첫 화면으로 돌아가기" }).click();
+  await page.getByRole("button", { name: "메뉴 열기" }).click();
+  await page.getByRole("link", { name: "나의 작은 출발", exact: true }).click();
   await page.getByRole("link", { name: "입장하기", exact: true }).click();
   await expect(page.getByText("25:00")).toBeVisible();
   await page.clock.fastForward(25 * 60 * 1000);
@@ -463,8 +464,7 @@ for (const viewport of [
       });
       if (route === "/practice/") await expect(growingIllustration).toBeVisible();
       if (route === "/test/") await expect(growingIllustration).toHaveCount(0);
-      await expect(homeLink).toHaveCount(route === "/" ? 0 : 1);
-      if (route !== "/") await expect(homeLink).toBeInViewport();
+      await expect(homeLink).toHaveCount(0);
       await page.evaluate(() => document.fonts.ready);
       expect(
         await page.evaluate(
@@ -488,7 +488,7 @@ for (const viewport of [
     await expect(page.getByRole("contentinfo")).toHaveCount(0);
     await entry.click();
     await expect(page).toHaveURL(/\/intro\/$/);
-    await expect(page.getByText("프로젝트 소개 및 이용 안내", { exact: true }))
+    await expect(page.getByRole("banner").getByText("프로젝트 소개 및 이용 안내", { exact: true }))
       .toBeVisible();
     await expect(
       page.getByRole("heading", { name: "“잘하고 싶은 마음은 누구에게나 있다”" }),
@@ -514,7 +514,8 @@ for (const viewport of [
     await expect(page).toHaveURL(/\/test\/$/);
     await expect(page.getByRole("button", { name: "질문 시작하기" })).toBeVisible();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-    await homeLink.click();
+    if (viewport.width < 721) await page.getByRole("button", { name: "메뉴 열기" }).click();
+    await page.getByRole("link", { name: "나의 작은 출발", exact: true }).click();
     await expect(entry).toBeInViewport();
     await expect(homeLink).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
