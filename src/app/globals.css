@@ -1611,6 +1611,14 @@ textarea.input {
   border-radius: 9px;
   background: #f1f1e5;
 }
+@media (min-width: 1024px) {
+  .practice-intro {
+    padding-inline-end: clamp(20px, calc(25vw - 236px), 92px);
+  }
+  .practice-intro-art {
+    transform: translateY(36px);
+  }
+}
 .practice-intro-art .growing-illustration {
   width: 100%;
   margin: 0;
